@@ -247,15 +247,17 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
 export const getRecommendedDevice = (partNumber: string, family: DeviceFamily): string => {
   if (family === 'iPP320/iPP350') {
     if (partNumber.startsWith('IPP320')) return 'Lane3600';
-    return 'Contact Support / Upgrade paths vary';
+    if (partNumber.startsWith('IPP350')) return 'Lane3600 (confirm with CardConnect)';
+    return 'Lane3600 (confirm with CardConnect)';
   }
-  if (family === 'iSC Touch 250') return 'Lane7000/8000';
+  if (family === 'iSC Touch 250') return 'Lane7000 / Lane8000';
   if (family === 'iSMP4') return 'Link2500 LE';
   if (family === 'iCT220/iCT250') {
     if (partNumber.startsWith('ICT220')) return 'Desk2600*';
-    return 'Contact Support / Upgrade paths vary';
+    if (partNumber.startsWith('ICT250')) return 'Desk2600* (confirm with CardConnect)';
+    return 'Desk2600* (confirm with CardConnect)';
   }
-  return 'Unknown';
+  return 'Contact CardConnect Support';
 };
 
 export const getComplianceData = (partNumber: string): ComplianceRecord[] => {
