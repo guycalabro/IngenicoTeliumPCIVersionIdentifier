@@ -138,6 +138,9 @@ export function Wizard() {
 
             {step === 2 && (
               <div className="max-w-2xl mx-auto space-y-4" data-testid="step-processor-selection">
+                <p className="text-sm text-muted-foreground text-center pb-2">
+                  Select your processor for reference. Compliance dates apply to all processors.
+                </p>
                 {PROCESSORS.map((p) => (
                   <ProcessorCard
                     key={p.id}
