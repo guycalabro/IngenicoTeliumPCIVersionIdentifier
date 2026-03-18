@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ChevronRight, AlertCircle, ArrowLeft, RotateCcw, CheckCircle2 } from "lucide-react";
+import { Search, ChevronRight, AlertCircle, ArrowLeft, RotateCcw, CheckCircle2, Phone } from "lucide-react";
 import { isBefore } from "date-fns";
 import { cn } from "@/lib/utils";
 
-import { DEVICES, PROCESSORS, PART_NUMBERS, getComplianceData, getRecommendedDevice } from "@/data/pciData";
+import { DEVICES, PROCESSORS, PART_NUMBERS, RECOMMENDED_DEVICES, getComplianceData, getRecommendedDevice } from "@/data/pciData";
 import type { DeviceFamily, Processor } from "@/data/pciData";
 
 import { DeviceCard } from "./DeviceCard";
@@ -227,10 +227,40 @@ export function Wizard() {
   );
 }
 
+function RecommendedDeviceImage({ imageUrl, name }: { imageUrl: string; name: string }) {
+  const [imgError, setImgError] = useState(false);
+
+  if (!imgError) {
+    return (
+      <img
+        src={imageUrl}
+        alt={name}
+        className="h-24 w-auto object-contain drop-shadow-sm"
+        onError={() => setImgError(true)}
+        loading="eager"
+      />
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-20 w-auto text-primary/60">
+      <rect x="30" y="20" width="60" height="100" rx="8" stroke="currentColor" strokeWidth="3" fill="currentColor" fillOpacity="0.05" />
+      <rect x="38" y="30" width="44" height="25" rx="2" stroke="currentColor" strokeWidth="2" fill="currentColor" fillOpacity="0.1" />
+      <circle cx="45" cy="70" r="3" fill="currentColor" />
+      <circle cx="60" cy="70" r="3" fill="currentColor" />
+      <circle cx="75" cy="70" r="3" fill="currentColor" />
+      <circle cx="45" cy="85" r="3" fill="currentColor" />
+      <circle cx="60" cy="85" r="3" fill="currentColor" />
+      <circle cx="75" cy="85" r="3" fill="currentColor" />
+    </svg>
+  );
+}
+
 function ResultsView({ partNumber, device, processor }: { partNumber: string; device: DeviceFamily; processor: Processor }) {
   const complianceRecords = getComplianceData(partNumber);
   const partInfo = PART_NUMBERS.find(p => p.part === partNumber);
   const recommended = getRecommendedDevice(partNumber, device);
+  const recommendedInfo = RECOMMENDED_DEVICES[recommended];
 
   if (!partInfo || complianceRecords.length === 0) {
     return (
@@ -258,9 +288,7 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
           hasExpired = true;
         } else {
           const diffDays = Math.ceil(Math.abs(ncDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-          if (diffDays <= 180) {
-            isWarning = true;
-          }
+          if (diffDays <= 180) isWarning = true;
         }
       }
     } catch (e) {
@@ -268,63 +296,71 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
     }
   });
 
+  // Group compliance records by non-compliance date
+  const groupedByDate = new Map<string, typeof complianceRecords>();
+  complianceRecords.forEach(r => {
+    const key = r.nonComplianceDate ?? 'N/A';
+    if (!groupedByDate.has(key)) groupedByDate.set(key, []);
+    groupedByDate.get(key)!.push(r);
+  });
+
+  // Sort groups: past dates first (urgent), then upcoming soonest first, then N/A last
+  const sortedGroups = Array.from(groupedByDate.entries()).sort(([dateA], [dateB]) => {
+    if (dateA === 'N/A') return 1;
+    if (dateB === 'N/A') return -1;
+    const a = new Date(dateA.replace(',', '')).getTime();
+    const b = new Date(dateB.replace(',', '')).getTime();
+    return a - b;
+  });
+
   return (
-    <div className="space-y-6" data-testid="results-view">
+    <div className="space-y-4" data-testid="results-view">
 
-      {/* Context Summary Header */}
-      <div className="bg-slate-900 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-          <svg width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-            <rect x="9" y="9" width="6" height="6"></rect>
-            <line x1="9" y1="1" x2="9" y2="4"></line>
-            <line x1="15" y1="1" x2="15" y2="4"></line>
-            <line x1="9" y1="20" x2="9" y2="23"></line>
-            <line x1="15" y1="20" x2="15" y2="23"></line>
-            <line x1="20" y1="9" x2="23" y2="9"></line>
-            <line x1="20" y1="14" x2="23" y2="14"></line>
-            <line x1="1" y1="9" x2="4" y2="9"></line>
-            <line x1="1" y1="14" x2="4" y2="14"></line>
-          </svg>
-        </div>
-
-        <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <p className="text-slate-400 font-medium text-sm mb-1 uppercase tracking-wider">Configuration</p>
-            <h2 className="text-3xl font-bold mb-2" data-testid="text-device-name">{DEVICES.find(d => d.id === device)?.name}</h2>
-            <div className="flex flex-wrap gap-3 items-center text-sm">
-              <span className="bg-slate-800 px-3 py-1 rounded-full border border-slate-700">
-                Part: <strong className="text-white ml-1" data-testid="text-part-number">{partNumber}</strong>
+      {/* Section 1: Configuration — compact dark header */}
+      <div className="bg-slate-900 text-white rounded-2xl px-5 py-4 shadow-lg">
+        <div className="flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-slate-400 text-xs font-semibold uppercase tracking-widest mb-0.5">Configuration</p>
+            <h2 className="text-2xl font-bold leading-tight truncate" data-testid="text-device-name">
+              {DEVICES.find(d => d.id === device)?.name}
+            </h2>
+            <div className="flex flex-wrap gap-2 mt-2 text-xs">
+              <span className="bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700 text-slate-200">
+                <span className="text-slate-400">Part</span>{' '}
+                <strong data-testid="text-part-number">{partNumber}</strong>
               </span>
-              <span className="bg-slate-800 px-3 py-1 rounded-full border border-slate-700">
-                Processor: <strong className="text-white ml-1" data-testid="text-processor">{PROCESSORS.find(p => p.id === processor)?.name}</strong>
+              <span className="bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700 text-slate-200">
+                <span className="text-slate-400">Processor</span>{' '}
+                <strong data-testid="text-processor">{PROCESSORS.find(p => p.id === processor)?.name}</strong>
               </span>
             </div>
           </div>
-
-          <div className="flex gap-2">
+          <div className="flex gap-2 shrink-0">
             {partInfo.versions.map(v => (
-              <div key={v} className="bg-blue-500/20 border border-blue-400 text-white px-4 py-2 rounded-xl text-center shadow-inner" data-testid={`badge-pci-version-${v}`}>
-                <span className="block text-[10px] uppercase font-bold tracking-widest opacity-80 mb-0.5">PCI Version</span>
-                <span className="text-2xl font-black">{v.toUpperCase()}</span>
+              <div
+                key={v}
+                className="bg-blue-500/20 border border-blue-400 text-white px-3 py-1.5 rounded-xl text-center"
+                data-testid={`badge-pci-version-${v}`}
+              >
+                <span className="block text-[9px] uppercase font-bold tracking-widest opacity-70">PCI</span>
+                <span className="text-xl font-black leading-none">{v.toUpperCase()}</span>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Main Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-        {/* Compliance Rows */}
-        <div className="md:col-span-2 space-y-4">
-          <h3 className="text-lg font-bold px-1">Applicable P2PE Applications</h3>
-
-          {complianceRecords.map((record, i) => {
+      {/* Section 2: P2PE Compliance Deadlines — grouped by date */}
+      <div className="bg-card rounded-2xl border shadow-sm overflow-hidden">
+        <div className="px-5 py-3 border-b bg-muted/30">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">P2PE Compliance Deadlines</h3>
+        </div>
+        <div className="divide-y">
+          {sortedGroups.map(([dateKey, records], groupIdx) => {
             let isPast = false;
             let isNear = false;
-            if (record.nonComplianceDate) {
-              const ncDate = new Date(record.nonComplianceDate.replace(',', ''));
+            if (dateKey !== 'N/A') {
+              const ncDate = new Date(dateKey.replace(',', ''));
               if (!isNaN(ncDate.getTime())) {
                 isPast = isBefore(ncDate, today);
                 const diffDays = Math.ceil(Math.abs(ncDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
@@ -332,92 +368,129 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
               }
             }
 
+            const appNames = records.map(r => r.app).join(', ');
+            const versions = [...new Set(records.map(r => r.version))];
+
             return (
-              <div key={i} className="bg-card rounded-2xl p-5 border shadow-sm hover:shadow-md transition-shadow" data-testid={`compliance-record-${i}`}>
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <Badge variant="secondary" className="mb-2 uppercase text-[10px] font-bold tracking-wider text-muted-foreground">{record.version}</Badge>
-                    <h4 className="font-bold text-lg text-primary" data-testid={`text-app-name-${i}`}>{record.app}</h4>
+              <div
+                key={groupIdx}
+                className="flex items-center justify-between gap-4 px-5 py-3"
+                data-testid={`compliance-record-${groupIdx}`}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className={cn(
+                    "w-2 h-2 rounded-full shrink-0",
+                    isPast ? "bg-red-500" : isNear ? "bg-amber-500" : dateKey === 'N/A' ? "bg-slate-400" : "bg-green-500"
+                  )} />
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-foreground truncate" data-testid={`text-app-name-${groupIdx}`}>
+                      {appNames}
+                    </p>
+                    <div className="flex gap-1 mt-0.5">
+                      {versions.map(v => (
+                        <span key={v} className="text-[10px] font-bold uppercase text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
+                          {v}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-muted/30 p-4 rounded-xl border border-border/50">
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider mb-1">Last Valid Date</p>
-                    <p className="font-medium text-foreground" data-testid={`text-last-valid-${i}`}>{record.lastValidDate}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider mb-1">Non-Compliance Date</p>
-                    {record.nonComplianceDate ? (
-                      <div className="flex items-center gap-2">
-                        <p
-                          className={cn(
-                            "font-bold",
-                            isPast ? "text-red-600 dark:text-red-400" : isNear ? "text-amber-600 dark:text-amber-400" : "text-foreground"
-                          )}
-                          data-testid={`text-noncompliance-date-${i}`}
-                        >
-                          {record.nonComplianceDate}
-                        </p>
-                        {(isPast || isNear) && (
-                          <AlertCircle className={cn("w-4 h-4", isPast ? "text-red-600 dark:text-red-400" : "text-amber-600 dark:text-amber-400")} />
+                <div className="flex items-center gap-1.5 shrink-0 text-right">
+                  {dateKey === 'N/A' ? (
+                    <span className="text-sm text-muted-foreground italic">N/A</span>
+                  ) : (
+                    <>
+                      {(isPast || isNear) && (
+                        <AlertCircle className={cn("w-3.5 h-3.5 shrink-0", isPast ? "text-red-500" : "text-amber-500")} />
+                      )}
+                      <span
+                        className={cn(
+                          "text-sm font-semibold",
+                          isPast ? "text-red-600 dark:text-red-400" : isNear ? "text-amber-600 dark:text-amber-400" : "text-foreground"
                         )}
-                      </div>
-                    ) : (
-                      <p className="font-medium text-muted-foreground">Not Specified</p>
-                    )}
-                  </div>
+                        data-testid={`text-noncompliance-date-${groupIdx}`}
+                      >
+                        {dateKey}
+                      </span>
+                    </>
+                  )}
                 </div>
               </div>
             );
           })}
         </div>
+      </div>
 
-        {/* Status & Recommendation Sidebar */}
-        <div className="space-y-6">
-
-          {/* Status Alert */}
+      {/* Section 3: Recommended Upgrade Path — visual + status + CTA */}
+      <div className={cn(
+        "rounded-2xl border-2 overflow-hidden shadow-sm",
+        hasExpired
+          ? "border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/20"
+          : isWarning
+          ? "border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20"
+          : "border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950/20"
+      )}>
+        <div className={cn(
+          "px-5 py-2.5 border-b flex items-center gap-2",
+          hasExpired
+            ? "border-red-200 dark:border-red-800 bg-red-100/60 dark:bg-red-900/30"
+            : isWarning
+            ? "border-amber-200 dark:border-amber-700 bg-amber-100/60 dark:bg-amber-900/30"
+            : "border-green-200 dark:border-green-800 bg-green-100/60 dark:bg-green-900/30"
+        )}>
           {hasExpired ? (
-            <div className="bg-red-50 dark:bg-red-950/30 border-2 border-red-200 dark:border-red-800 rounded-2xl p-6 relative overflow-hidden" data-testid="status-expired">
-              <AlertCircle className="w-10 h-10 text-red-600 dark:text-red-400 mb-3" />
-              <h3 className="font-bold text-red-700 dark:text-red-300 text-lg mb-1">Action Required</h3>
-              <p className="text-sm text-red-600 dark:text-red-400 font-medium">
-                The non-compliance date for one or more P2PE applications on this device has passed.
-              </p>
-            </div>
+            <>
+              <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" data-testid="status-expired" />
+              <span className="text-sm font-bold text-red-700 dark:text-red-300">Action Required — Upgrade Now</span>
+            </>
           ) : isWarning ? (
-            <div className="bg-amber-50 dark:bg-amber-950/30 border-2 border-amber-200 dark:border-amber-700 rounded-2xl p-6 relative overflow-hidden" data-testid="status-warning">
-              <AlertCircle className="w-10 h-10 text-amber-600 dark:text-amber-400 mb-3" />
-              <h3 className="font-bold text-amber-700 dark:text-amber-300 text-lg mb-1">Approaching Deadline</h3>
-              <p className="text-sm text-amber-600 dark:text-amber-400 font-medium">
-                The non-compliance date is within 6 months. Plan your upgrade soon.
-              </p>
-            </div>
+            <>
+              <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" data-testid="status-warning" />
+              <span className="text-sm font-bold text-amber-700 dark:text-amber-300">Approaching Deadline — Plan Upgrade Soon</span>
+            </>
           ) : (
-            <div className="bg-green-50 dark:bg-green-950/30 border-2 border-green-200 dark:border-green-800 rounded-2xl p-6 relative overflow-hidden" data-testid="status-compliant">
-              <CheckCircle2 className="w-10 h-10 text-green-600 dark:text-green-400 mb-3" />
-              <h3 className="font-bold text-green-700 dark:text-green-300 text-lg mb-1">Currently Compliant</h3>
-              <p className="text-sm text-green-600 dark:text-green-400 font-medium">
-                This configuration has not yet reached its non-compliance date.
-              </p>
-            </div>
+            <>
+              <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-green-400 shrink-0" data-testid="status-compliant" />
+              <span className="text-sm font-bold text-green-700 dark:text-green-300">Currently Compliant</span>
+            </>
           )}
+        </div>
 
-          {/* Recommendation */}
-          <div className="bg-card rounded-2xl p-6 border shadow-sm">
-            <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider mb-3">Recommended Upgrade Path</p>
-            <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 flex items-center justify-center min-h-[80px]">
-              <p className="text-xl font-bold text-center text-primary" data-testid="text-recommended-device">
-                {recommended}
+        <div className="px-5 py-4 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            {recommendedInfo && (
+              <div className="bg-white dark:bg-slate-800 rounded-xl p-2 border border-border/50 shadow-sm shrink-0">
+                <RecommendedDeviceImage
+                  imageUrl={recommendedInfo.imageUrl}
+                  name={recommendedInfo.name}
+                />
+              </div>
+            )}
+            <div>
+              <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider mb-0.5">Recommended Upgrade</p>
+              <p className="text-lg font-bold text-foreground leading-tight" data-testid="text-recommended-device">
+                {recommendedInfo?.name ?? recommended}
               </p>
+              <p className="text-xs text-muted-foreground mt-0.5">Ingenico TETRA Series</p>
             </div>
-            <p className="text-xs text-center text-muted-foreground mt-4">
-              Contact your representative to arrange device upgrades.
-            </p>
           </div>
-
+          <button
+            className={cn(
+              "shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all",
+              hasExpired
+                ? "bg-red-600 hover:bg-red-700 text-white"
+                : isWarning
+                ? "bg-amber-600 hover:bg-amber-700 text-white"
+                : "bg-primary hover:bg-primary/90 text-primary-foreground"
+            )}
+            data-testid="button-contact-rep"
+          >
+            <Phone className="w-4 h-4" />
+            Contact Your Rep
+          </button>
         </div>
       </div>
+
     </div>
   );
 }

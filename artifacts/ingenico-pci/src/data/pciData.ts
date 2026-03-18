@@ -244,6 +244,38 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
   }
 ];
 
+export interface RecommendedDeviceInfo {
+  name: string;
+  imageUrl: string;
+}
+
+export const RECOMMENDED_DEVICES: Record<string, RecommendedDeviceInfo> = {
+  'Lane3600': {
+    name: 'Lane3600',
+    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/l/a/n/e/lane3600_1.jpg',
+  },
+  'Lane3600 (confirm with CardConnect)': {
+    name: 'Lane3600',
+    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/l/a/n/e/lane3600_1.jpg',
+  },
+  'Lane7000 / Lane8000': {
+    name: 'Lane7000 / Lane8000',
+    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/5/a/6/c/5a6ca50abe8d4750128cf1c0f01cda9c66e9f778_lane7000.jpg',
+  },
+  'Link2500 LE': {
+    name: 'Link2500 LE',
+    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/3/8/8/b/388b4a39466c2b283377f1e1764fc6fb1c2e15fe_link2500.jpg',
+  },
+  'Desk2600*': {
+    name: 'Desk2600',
+    imageUrl: 'https://www.discountcreditcardsupply.com/cdn/shop/files/desk2600main.png',
+  },
+  'Desk2600* (confirm with CardConnect)': {
+    name: 'Desk2600',
+    imageUrl: 'https://www.discountcreditcardsupply.com/cdn/shop/files/desk2600main.png',
+  },
+};
+
 export const getRecommendedDevice = (partNumber: string, family: DeviceFamily): string => {
   if (family === 'iPP320/iPP350') {
     if (partNumber.startsWith('IPP320')) return 'Lane3600';
