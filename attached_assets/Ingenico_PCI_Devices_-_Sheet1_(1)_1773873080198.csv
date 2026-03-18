@@ -1,0 +1,44 @@
+,,,,
+Devices,P2PE Application,P2PE Application Last Valid Date,PCI PTS POI version,P2Pe Non-Compliance Date
+"Ingenico, iPP310, iPP320, iPP350 (4-20184)",CIT 1.6.x (CardPointe Integrated),May 17 2027 + 180 days,v3,April 30 2026
+"Ingenico, iPP310, iPP320, iPP350 (4-20184)",PANpad 5.2.x,September 6 2026 + 180 days,v3,April 30 2026
+"Ingenico, iPP310, iPP320, iPP350 (4-20184)",PANpad 5.3.x,August 5 2028 + 180 days,v3,April 30 2026
+"Ingenico, ICT220, ICT250 (4-20196)",CRT 2.3.x (CardPointe Retail),May 10 2027 + 180 days,v3,April 30 2026
+,,,,
+(intentionally blank),,,,
+"Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)",PANpad 5.2.x,September 6 2026 + 180 days,v4,March 5 2027
+"Ingenico, iSC Touch 250 (4-30132)",PANpad 5.2.x,September 6 2026 + 180 days,v4,March 5 2027
+"Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)",PANpad 5.3.x,Aug 5 2028 + 180 days,v4,February 1 2029
+"Ingenico, iSC Touch 250 (4-30132)",PANpad 5.3.x,Aug 5 2028 + 180 days,v4,February 1 2029
+"Ingenico, Desk/3200 Desk/3500 (4-20283)",CRT 2.3.x (CardPointe Retail),May 10 2027 + 180 days,v4,"November 10, 2027"
+"Ingenico, Desk/5000 (4-20281)",CRT 2.3.x (CardPointe Retail),May 10 2027 + 180 days,v4,"November, 10 2027"
+"Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)",CRT 3.1.x (CardPointe Retail),N/A - see CRT 4.0.x,v4,
+"Ingenico, Desk/3200 Desk/3500 (4-20283)",CRT 3.1.x (CardPointe Retail),N/A - see CRT 4.0.x,v4,
+"Ingenico, Desk/5000 (4-20281)",CRT 3.1.x (CardPointe Retail),N/A - see CRT 4.0.x,v4,
+"Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)",CRT 4.0.x (CardPointe Retail),16 Jun 2028 + 180 days,v4,December 13 2028
+"Ingenico, Desk/3200 Desk/3500 (4-20283)",CRT 4.0.x (CardPointe Retail),16 Jun 2028 + 180 days,v4,December 13 2028
+"Ingenico, Desk/5000 (4-20281)",CRT 4.0.x (CardPointe Retail),16 Jun 2028 + 180 days,v4,December 13 2028
+"Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)",CIT 1.6.x,May 17 2027 + 180 days,v4,November 13 2027
+"Ingenico, iSC Touch 250 (4-30132)",CIT 1.6.x,May 17 2027 + 180 days,v4,November 13 2027
+"Ingenico, iSMP4 (4-30220)",CIT 1.6.x,May 17 2027 + 180 days,v4,November 13 2027
+"Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)",CIT 2.0.x,Apr 19 2026 +180 days,v4,October 16 2026
+"Ingenico, iSC Touch 250 (4-30132)",CIT 2.0.x,Apr 19 2026 +180 days,v4,October 16 2026
+"Ingenico, iSMP4 (4-30220)",CIT 2.0.x,Apr 19 2026 +180 days,v4,October 16 2026
+"Ingenico, Lane/5000 (4-20303)",CIT 3.0.x,Jun 24 2028 + 180 days,v4,"December 21, 2028"
+"Ingenico, Link/2500 (4-30230)",CIT 3.0.x,Jun 24 2028 + 180 days,v4,"December 21, 2028"
+,,,,
+v3 Terminal Model Numbers,,,,
+P2PE Expiry Date,Telium Device,Part numbers,Recommended Device,
+See Dates from P2Pe Non-Compliance Date on other table attached,iPP320,IPP320-11P2391; IPP320-11P2507; IPP320-11P2639; IPP320-11P3286; IPP320-11P3608,Lane3600,
+,iPP350,IPP350-11P1912; IPP350-11P1914,,
+,iSC250,ISC250-01P2193; ISC250-01P2531; ISC250-01P2395; ISC250-01P2835; ISC250-01P2183; ISC250-01P2395C; ISC250-01P2395D; ISC250-01P1227; ISC250-01P1857,Lane7000/8000,
+,iSMP4,IMP350-01P1575A,Link2500 LE,
+,iCT220,ICT220-11P2196; ICT220-11P2372; ICT220-11P2444; ICT220-11P2711; ICT220-11P3044,Desk2600*,
+,iCT250,ICT250-11P2198; ICT250-11P2416; ICT250-11P2446; ICT250-11P2713; ICT250-11P3095,,
+,,,,
+v4 Terminal Model Numbers,,,,
+P2PE Expiry Date,Telium Device,Model numbers,Recommended Device,
+See Dates from P2Pe Non-Compliance Date on other table attached,iPP320,IPP320-11P2391; IPP320-31P3495; IPP320-31P3497,Lane3600,
+,iPP350,IPP350-11P1912; IPP350-11P1914; IPP350-31P3491; IPP350-31P3493,,
+,iSC250,ISC250-31P2592B; ISC250-31P3774A; ISC250-31P3774B; ISC250-31P2592,Lane7000/8000,
+,iSMP4,IMP627-11P3554C; IMP657-11P3556C,Link2500 LE,
