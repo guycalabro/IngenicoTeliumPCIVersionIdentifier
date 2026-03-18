@@ -280,19 +280,13 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
 
   complianceRecords.forEach(r => {
     if (!r.nonComplianceDate) return;
-    try {
-      const cleanDateStr = r.nonComplianceDate.replace(',', '');
-      const ncDate = new Date(cleanDateStr);
-      if (!isNaN(ncDate.getTime())) {
-        if (isBefore(ncDate, today)) {
-          hasExpired = true;
-        } else {
-          const diffDays = Math.ceil(Math.abs(ncDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-          if (diffDays <= 180) isWarning = true;
-        }
-      }
-    } catch (e) {
-      console.error("Failed to parse date", r.nonComplianceDate);
+    const ncDate = new Date(r.nonComplianceDate.replace(',', ''));
+    if (isNaN(ncDate.getTime())) return;
+    if (isBefore(ncDate, today)) {
+      hasExpired = true;
+    } else {
+      const diffDays = Math.ceil((ncDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+      if (diffDays <= 180) isWarning = true;
     }
   });
 
@@ -304,7 +298,7 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
     groupedByDate.get(key)!.push(r);
   });
 
-  // Sort groups: past dates first (urgent), then upcoming soonest first, then N/A last
+  // Sort groups ascending by date (soonest deadlines first), N/A last
   const sortedGroups = Array.from(groupedByDate.entries()).sort(([dateA], [dateB]) => {
     if (dateA === 'N/A') return 1;
     if (dateB === 'N/A') return -1;
