@@ -48,6 +48,30 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+## Artifacts
+
+### `artifacts/ingenico-pci` (`@workspace/ingenico-pci`)
+
+Pure-frontend React + Vite app (no backend required). Deployed at preview path `/`.
+Identifies PCI version of Ingenico Tellium payment devices.
+
+**Features:**
+- 3-step wizard: Device selection → Processor selection → Part number entry → Results
+- Device cards with SVG device illustrations for iPP320/iPP350, iSC Touch 250, iCT220/iCT250, iSMP4
+- Part number autocomplete/search filtered by selected device
+- Results display: PCI version (v3/v4), P2PE application, last valid date, non-compliance date, recommended device
+- Date-aware urgency indicators: red for expired, amber for within 180 days, green for compliant
+- All data statically embedded from CSV in `src/data/pciData.ts`
+
+**Dependencies:** clsx, date-fns, framer-motion, tailwind-merge (+ standard shadcn/tailwind stack)
+
+**Key files:**
+- `src/data/pciData.ts` — all compliance data, part numbers, device info
+- `src/components/Wizard.tsx` — main wizard logic + results view
+- `src/components/DeviceCard.tsx` — device card with SVG illustration
+- `src/components/ProcessorCard.tsx` — processor selection card
+- `src/pages/Home.tsx` — page wrapper with header/footer
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)

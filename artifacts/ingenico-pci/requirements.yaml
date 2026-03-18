@@ -1,0 +1,9 @@
+packages:
+  "framer-motion": "For smooth wizard step transitions and animations"
+  "date-fns": "For precise date parsing and comparisons for compliance warnings"
+  "clsx": "For conditional class name merging"
+  "tailwind-merge": "For conflict-free tailwind class merging"
+
+notes:
+  - No backend required, all data is static and embedded.
+  - Using shadcn/ui components available in the directory.
