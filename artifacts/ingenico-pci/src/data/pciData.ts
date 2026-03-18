@@ -51,17 +51,17 @@ export interface PartNumberRecord {
 }
 
 // Raw string arrays to build the map
+// Note: iSC Touch 250 and iSMP4 v3 hardware part numbers are NOT included here because
+// the CSV compliance table has no v3 P2PE application entries for those device families.
+// iCT220/iCT250 has no v4 part numbers listed in the CSV.
 const rawPartNumbers = {
   v3: {
     'iPP320/iPP350': [
       'IPP320-11P2391', 'IPP320-11P2507', 'IPP320-11P2639', 'IPP320-11P3286', 'IPP320-11P3608',
       'IPP350-11P1912', 'IPP350-11P1914'
     ],
-    'iSC Touch 250': [
-      'ISC250-01P2193', 'ISC250-01P2531', 'ISC250-01P2395', 'ISC250-01P2835', 'ISC250-01P2183',
-      'ISC250-01P2395C', 'ISC250-01P2395D', 'ISC250-01P1227', 'ISC250-01P1857'
-    ],
-    'iSMP4': ['IMP350-01P1575A'],
+    'iSC Touch 250': [] as string[],
+    'iSMP4': [] as string[],
     'iCT220/iCT250': [
       'ICT220-11P2196', 'ICT220-11P2372', 'ICT220-11P2444', 'ICT220-11P2711', 'ICT220-11P3044',
       'ICT250-11P2198', 'ICT250-11P2416', 'ICT250-11P2446', 'ICT250-11P2713', 'ICT250-11P3095'
@@ -76,7 +76,7 @@ const rawPartNumbers = {
       'ISC250-31P2592B', 'ISC250-31P3774A', 'ISC250-31P3774B', 'ISC250-31P2592'
     ],
     'iSMP4': ['IMP627-11P3554C', 'IMP657-11P3556C'],
-    'iCT220/iCT250': [] // No v4 listed for iCT series in the spec
+    'iCT220/iCT250': [] as string[]
   }
 };
 
