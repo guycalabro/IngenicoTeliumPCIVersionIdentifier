@@ -8,6 +8,7 @@ export interface DeviceInfo {
   id: DeviceFamily;
   name: string;
   description: string;
+  imageUrl: string;
 }
 
 export const DEVICES: DeviceInfo[] = [
@@ -15,21 +16,25 @@ export const DEVICES: DeviceInfo[] = [
     id: 'iPP320/iPP350',
     name: 'iPP320 / iPP350',
     description: 'Countertop PIN Pads',
+    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/4/a/8/d/4a8de60d36a0ae400ac508d38e9cdb1a43ca33f9_ipp320.jpg',
   },
   {
     id: 'iSC Touch 250',
     name: 'iSC Touch 250',
     description: 'Multimedia Smart Terminal',
+    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/a/3/8/9/a3899d29dac98d3af8efb00addce836e69648148_isc250.jpg',
   },
   {
     id: 'iCT220/iCT250',
     name: 'iCT220 / iCT250',
     description: 'Integrated Countertop Terminal',
+    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/a/1/8/9/a18999aae122daa4039796e6ad10ba02b1eeaa75_ict220.jpg',
   },
   {
     id: 'iSMP4',
     name: 'iSMP4',
     description: 'Mobile Wireless Terminal',
+    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/b/1/a/7/b1a7bccd066c142737e277bf883ed8e80d349ead_ismp4.jpg',
   },
 ];
 
@@ -172,6 +177,14 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
     app: 'PANpad 5.3.x',
     lastValidDate: 'Aug 5 2028 + 180 days',
     nonComplianceDate: 'February 1 2029'
+  },
+  {
+    deviceMatch: ['iPP320/iPP350'],
+    version: 'v4',
+    devicesRaw: 'Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)',
+    app: 'CRT 3.1.x (CardPointe Retail)',
+    lastValidDate: 'N/A - see CRT 4.0.x',
+    nonComplianceDate: null
   },
   {
     deviceMatch: ['iPP320/iPP350'],

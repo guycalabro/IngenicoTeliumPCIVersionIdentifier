@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { CheckCircle2, CreditCard } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { DeviceInfo, DeviceFamily } from "@/data/pciData";
 
-function DeviceIcon({ deviceId, className }: { deviceId: DeviceFamily; className?: string }) {
+function DeviceIconFallback({ deviceId, className }: { deviceId: DeviceFamily; className?: string }) {
   switch (deviceId) {
     case 'iPP320/iPP350':
       return (
@@ -70,6 +71,32 @@ function DeviceIcon({ deviceId, className }: { deviceId: DeviceFamily; className
   }
 }
 
+function DeviceImage({ device, selected }: { device: DeviceInfo; selected: boolean }) {
+  const [imgError, setImgError] = useState(false);
+
+  if (!imgError) {
+    return (
+      <img
+        src={device.imageUrl}
+        alt={device.name}
+        className="w-full h-full object-contain max-h-[120px] drop-shadow-sm"
+        onError={() => setImgError(true)}
+        loading="eager"
+      />
+    );
+  }
+
+  return (
+    <DeviceIconFallback
+      deviceId={device.id}
+      className={cn(
+        "w-24 h-24 transition-colors duration-300",
+        selected ? "text-primary" : "text-muted-foreground group-hover:text-primary/80"
+      )}
+    />
+  );
+}
+
 interface DeviceCardProps {
   device: DeviceInfo;
   selected: boolean;
@@ -83,8 +110,8 @@ export function DeviceCard({ device, selected, onClick }: DeviceCardProps) {
       className={cn(
         "relative flex flex-col items-center justify-between p-6 rounded-2xl cursor-pointer transition-all duration-300 ease-out border-2 group",
         "bg-card hover:shadow-xl hover:-translate-y-1",
-        selected 
-          ? "border-primary shadow-lg shadow-primary/10 ring-4 ring-primary/5" 
+        selected
+          ? "border-primary shadow-lg shadow-primary/10 ring-4 ring-primary/5"
           : "border-border hover:border-primary/50 shadow-sm"
       )}
     >
@@ -93,19 +120,13 @@ export function DeviceCard({ device, selected, onClick }: DeviceCardProps) {
           <CheckCircle2 className="w-5 h-5" />
         </div>
       )}
-      
+
       <div className="flex-1 w-full flex items-center justify-center min-h-[160px] p-4">
         <div className={cn(
-          "flex items-center justify-center w-full h-full rounded-full max-w-[140px] aspect-square transition-transform duration-500",
+          "flex items-center justify-center w-full h-full rounded-xl max-w-[160px] p-3 transition-transform duration-500",
           selected ? "bg-primary/10 scale-105" : "bg-muted/50 group-hover:bg-primary/5 group-hover:scale-105"
         )}>
-          <DeviceIcon 
-            deviceId={device.id} 
-            className={cn(
-              "w-24 h-24 transition-colors duration-300",
-              selected ? "text-primary" : "text-muted-foreground group-hover:text-primary/80"
-            )} 
-          />
+          <DeviceImage device={device} selected={selected} />
         </div>
       </div>
 
