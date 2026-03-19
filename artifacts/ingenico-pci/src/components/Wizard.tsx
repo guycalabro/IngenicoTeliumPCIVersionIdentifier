@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ChevronRight, AlertCircle, ArrowLeft, RotateCcw, CheckCircle2, Phone } from "lucide-react";
+import { Search, ChevronRight, AlertCircle, ArrowLeft, RotateCcw, CheckCircle2, Phone, ShieldAlert, Monitor, CalendarDays, Ban } from "lucide-react";
 import { isBefore } from "date-fns";
 import { cn } from "@/lib/utils";
 
@@ -257,6 +257,8 @@ function RecommendedDeviceImage({ imageUrl, name }: { imageUrl: string; name: st
 }
 
 function ResultsView({ partNumber, device, processor }: { partNumber: string; device: DeviceFamily; processor: Processor }) {
+  const [isTokenizer, setIsTokenizer] = useState(false);
+
   const complianceRecords = getComplianceData(partNumber);
   const partInfo = PART_NUMBERS.find(p => p.part === partNumber);
   const recommended = getRecommendedDevice(partNumber, device);
@@ -277,6 +279,7 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
   const today = new Date();
   let hasExpired = false;
   let isWarning = false;
+  let hasExpiredV3 = false;
 
   complianceRecords.forEach(r => {
     if (!r.nonComplianceDate) return;
@@ -284,11 +287,15 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
     if (isNaN(ncDate.getTime())) return;
     if (isBefore(ncDate, today)) {
       hasExpired = true;
+      if (r.version === 'v3') hasExpiredV3 = true;
     } else {
       const diffDays = Math.ceil((ncDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
       if (diffDays <= 180) isWarning = true;
     }
   });
+
+  const hasRootCertRisk = complianceRecords.some(r => r.app.includes('CIT 1.6') || r.app.includes('CIT 2.0'));
+  const isThirdParty = processor === '3rd Party';
 
   // Group compliance records by non-compliance date
   const groupedByDate = new Map<string, typeof complianceRecords>();
@@ -344,10 +351,38 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
         </div>
       </div>
 
+      {/* Root Certificate Alert — shown when CIT 1.6.x or CIT 2.0.x apps apply */}
+      {hasRootCertRisk && (
+        <div className="rounded-2xl border-2 border-orange-300 dark:border-orange-700 bg-orange-50 dark:bg-orange-950/20 overflow-hidden shadow-sm" data-testid="root-cert-alert">
+          <div className="px-5 py-2.5 border-b border-orange-300 dark:border-orange-700 bg-orange-100/60 dark:bg-orange-900/30 flex items-center gap-2">
+            <ShieldAlert className="w-4 h-4 text-orange-600 dark:text-orange-400 shrink-0" />
+            <span className="text-sm font-bold text-orange-700 dark:text-orange-300">Immediate Attention Required — Root Certificate Update</span>
+          </div>
+          <div className="px-5 py-3 space-y-1.5">
+            <p className="text-sm text-orange-900 dark:text-orange-200">
+              Devices running application versions <strong>1.6</strong> and <strong>2.0</strong> require a mandatory software update to address a root certificate change. Devices must remain connected to stable power and network for the full duration of the update.
+            </p>
+            <div className="flex flex-wrap gap-4 pt-1 text-sm">
+              <span className="flex items-center gap-1.5 text-orange-800 dark:text-orange-300 font-medium">
+                <CalendarDays className="w-3.5 h-3.5 shrink-0" />
+                Deployment window: <strong>April 6–10, 2026</strong>
+              </span>
+              <span className="flex items-center gap-1.5 text-red-700 dark:text-red-400 font-medium">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                Inoperable if not updated by: <strong>May 3, 2026</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Section 2: P2PE Compliance Deadlines — grouped by date */}
       <div className="bg-card rounded-2xl border shadow-sm overflow-hidden">
         <div className="px-5 py-3 border-b bg-muted/30">
           <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">P2PE Compliance Deadlines</h3>
+          <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+            After these dates, devices may continue to process transactions but will no longer qualify under a P2PE Solution for reduced PCI DSS validation. Merchants may need to complete a more extensive PCI Self-Assessment Questionnaire (SAQ).
+          </p>
         </div>
         <div className="divide-y">
           {sortedGroups.map(([dateKey, records], groupIdx) => {
@@ -415,7 +450,31 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
         </div>
       </div>
 
-      {/* Section 3: Recommended Upgrade Path — visual + status + CTA */}
+      {/* Section 3: Device Lifecycle Milestones — static for all v3/v4 devices */}
+      <div className="bg-card rounded-2xl border shadow-sm overflow-hidden" data-testid="lifecycle-milestones">
+        <div className="px-5 py-3 border-b bg-muted/30 flex items-center gap-2">
+          <CalendarDays className="w-4 h-4 text-muted-foreground" />
+          <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Device Lifecycle Milestones</h3>
+        </div>
+        <div className="divide-y">
+          <div className="flex items-center justify-between gap-4 px-5 py-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-2 h-2 rounded-full bg-slate-400 shrink-0" />
+              <p className="text-sm text-foreground">No additional bug fixes can be deployed</p>
+            </div>
+            <span className="text-sm font-semibold text-slate-600 dark:text-slate-400 shrink-0">Dec 31, 2027</span>
+          </div>
+          <div className="flex items-center justify-between gap-4 px-5 py-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-2 h-2 rounded-full bg-red-400 shrink-0" />
+              <p className="text-sm text-foreground">Hardware becomes inoperable</p>
+            </div>
+            <span className="text-sm font-semibold text-red-600 dark:text-red-400 shrink-0">Oct 7, 2029</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Section 4: Recommended Upgrade Path — visual + status + CTA */}
       <div className={cn(
         "rounded-2xl border-2 overflow-hidden shadow-sm",
         hasExpired
@@ -435,7 +494,9 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
           {hasExpired ? (
             <>
               <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" data-testid="status-expired" />
-              <span className="text-sm font-bold text-red-700 dark:text-red-300">Action Required — Upgrade Now</span>
+              <span className="text-sm font-bold text-red-700 dark:text-red-300">
+                {hasExpiredV3 ? "Action Required — Begin Upgrades Immediately" : "Action Required — Upgrade Now"}
+              </span>
             </>
           ) : isWarning ? (
             <>
@@ -484,6 +545,58 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
           </button>
         </div>
       </div>
+
+      {/* Section 5: Desktop / Web Tokenizer toggle */}
+      <div className="bg-card rounded-2xl border shadow-sm overflow-hidden" data-testid="tokenizer-section">
+        <label className="flex items-center gap-3 px-5 py-3.5 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={isTokenizer}
+            onChange={e => setIsTokenizer(e.target.checked)}
+            className="w-4 h-4 rounded accent-primary cursor-pointer"
+            data-testid="checkbox-tokenizer"
+          />
+          <Monitor className="w-4 h-4 text-muted-foreground shrink-0" />
+          <span className="text-sm font-medium text-foreground">
+            Merchant is using Desktop Tokenizer or Web Tokenizer
+          </span>
+        </label>
+
+        {isTokenizer && (
+          <div className="border-t border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20 px-5 py-3.5" data-testid="tokenizer-callout">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-amber-800 dark:text-amber-300">Desktop &amp; Web Tokenizer — Action Required</p>
+                <p className="text-sm text-amber-900 dark:text-amber-200">
+                  These legacy solutions are not supported with Ingenico Tetra devices.
+                </p>
+                <p className="text-sm text-amber-900 dark:text-amber-200">
+                  <strong>Action:</strong> Requires reintegration to <strong>CardPointe Integrated Terminal</strong> and a new Ingenico Tetra device.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Section 6: Third-party processor callout — shown when processor is 3rd Party */}
+      {isThirdParty && (
+        <div className="rounded-2xl border-2 border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20 overflow-hidden shadow-sm" data-testid="third-party-processor-alert">
+          <div className="px-5 py-2.5 border-b border-amber-200 dark:border-amber-700 bg-amber-100/60 dark:bg-amber-900/30 flex items-center gap-2">
+            <Ban className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+            <span className="text-sm font-bold text-amber-700 dark:text-amber-300">Third-Party Processor — Action Required</span>
+          </div>
+          <div className="px-5 py-3 space-y-1.5">
+            <p className="text-sm text-amber-900 dark:text-amber-200">
+              Ingenico Tetra devices are certified only for <strong>RPCT/North</strong> and <strong>RPCT/South</strong>. Configurations such as North/North, TSYS, and Vantiv are not supported.
+            </p>
+            <p className="text-sm text-amber-900 dark:text-amber-200">
+              <strong>Action:</strong> Merchant must be repapered to an RPCT/North or RPCT/South and purchase a new Ingenico Tetra terminal.
+            </p>
+          </div>
+        </div>
+      )}
 
     </div>
   );
