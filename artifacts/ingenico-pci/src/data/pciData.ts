@@ -1,5 +1,12 @@
 // All static data for the Ingenico PCI compliance tool
 
+import ipp320Img from '@assets/iPP320_1773878220112.png';
+import isc250Img from '@assets/isc250_1773878220112.png';
+import ismp4Img from '@assets/iSMP4_1773878220112.png';
+import lane7000Img from '@assets/Lane_7000_1773878220113.png';
+import link2500Img from '@assets/Link_2500LE_1773878220112.jpg';
+import desk2600Img from '@assets/Desk2600_1773878220112.jpg';
+
 export type DeviceFamily = 'iPP320/iPP350' | 'iSC Touch 250' | 'iCT220/iCT250' | 'iSMP4';
 export type PCIVersion = 'v3' | 'v4';
 export type Processor = 'RapidConnect North' | 'RapidConnect South' | '3rd Party';
@@ -16,13 +23,13 @@ export const DEVICES: DeviceInfo[] = [
     id: 'iPP320/iPP350',
     name: 'iPP320 / iPP350',
     description: 'Countertop PIN Pads',
-    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/4/a/8/d/4a8de60d36a0ae400ac508d38e9cdb1a43ca33f9_ipp320.jpg',
+    imageUrl: ipp320Img,
   },
   {
     id: 'iSC Touch 250',
     name: 'iSC Touch 250',
     description: 'Multimedia Smart Terminal',
-    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/a/3/8/9/a3899d29dac98d3af8efb00addce836e69648148_isc250.jpg',
+    imageUrl: isc250Img,
   },
   {
     id: 'iCT220/iCT250',
@@ -34,7 +41,7 @@ export const DEVICES: DeviceInfo[] = [
     id: 'iSMP4',
     name: 'iSMP4',
     description: 'Mobile Wireless Terminal',
-    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/b/1/a/7/b1a7bccd066c142737e277bf883ed8e80d349ead_ismp4.jpg',
+    imageUrl: ismp4Img,
   },
 ];
 
@@ -260,19 +267,19 @@ export const RECOMMENDED_DEVICES: Record<string, RecommendedDeviceInfo> = {
   },
   'Lane7000 / Lane8000': {
     name: 'Lane7000 / Lane8000',
-    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/5/a/6/c/5a6ca50abe8d4750128cf1c0f01cda9c66e9f778_lane7000.jpg',
+    imageUrl: lane7000Img,
   },
   'Link2500 LE': {
     name: 'Link2500 LE',
-    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/3/8/8/b/388b4a39466c2b283377f1e1764fc6fb1c2e15fe_link2500.jpg',
+    imageUrl: link2500Img,
   },
   'Desk2600*': {
     name: 'Desk2600',
-    imageUrl: 'https://www.discountcreditcardsupply.com/cdn/shop/files/desk2600main.png',
+    imageUrl: desk2600Img,
   },
   'Desk2600* (confirm with CardConnect)': {
     name: 'Desk2600',
-    imageUrl: 'https://www.discountcreditcardsupply.com/cdn/shop/files/desk2600main.png',
+    imageUrl: desk2600Img,
   },
 };
 
