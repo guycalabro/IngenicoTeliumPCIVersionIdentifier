@@ -351,6 +351,40 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
         </div>
       </div>
 
+      {/* Section 1b: Desktop / Web Tokenizer toggle */}
+      <div className="bg-card rounded-2xl border shadow-sm overflow-hidden" data-testid="tokenizer-section">
+        <label className="flex items-center gap-3 px-5 py-3.5 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={isTokenizer}
+            onChange={e => setIsTokenizer(e.target.checked)}
+            className="w-4 h-4 rounded accent-primary cursor-pointer"
+            data-testid="checkbox-tokenizer"
+          />
+          <Monitor className="w-4 h-4 text-muted-foreground shrink-0" />
+          <span className="text-sm font-medium text-foreground">
+            Using Desktop Tokenizer or Web Tokenizer?
+          </span>
+        </label>
+
+        {isTokenizer && (
+          <div className="border-t border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20 px-5 py-3.5" data-testid="tokenizer-callout">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-amber-800 dark:text-amber-300">Desktop &amp; Web Tokenizer — Action Required</p>
+                <p className="text-sm text-amber-900 dark:text-amber-200">
+                  These legacy solutions are not supported with Ingenico Tetra devices.
+                </p>
+                <p className="text-sm text-amber-900 dark:text-amber-200">
+                  <strong>Action:</strong> Requires reintegration to <strong>CardPointe Integrated Terminal</strong> and a new Ingenico Tetra device.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
       {/* Root Certificate Alert — shown when CIT 1.6.x or CIT 2.0.x apps apply */}
       {hasRootCertRisk && (
         <div className="rounded-2xl border-2 border-orange-300 dark:border-orange-700 bg-orange-50 dark:bg-orange-950/20 overflow-hidden shadow-sm" data-testid="root-cert-alert">
@@ -546,41 +580,7 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
         </div>
       </div>
 
-      {/* Section 5: Desktop / Web Tokenizer toggle */}
-      <div className="bg-card rounded-2xl border shadow-sm overflow-hidden" data-testid="tokenizer-section">
-        <label className="flex items-center gap-3 px-5 py-3.5 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={isTokenizer}
-            onChange={e => setIsTokenizer(e.target.checked)}
-            className="w-4 h-4 rounded accent-primary cursor-pointer"
-            data-testid="checkbox-tokenizer"
-          />
-          <Monitor className="w-4 h-4 text-muted-foreground shrink-0" />
-          <span className="text-sm font-medium text-foreground">
-            Merchant is using Desktop Tokenizer or Web Tokenizer
-          </span>
-        </label>
-
-        {isTokenizer && (
-          <div className="border-t border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20 px-5 py-3.5" data-testid="tokenizer-callout">
-            <div className="flex items-start gap-3">
-              <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
-              <div className="space-y-1">
-                <p className="text-sm font-bold text-amber-800 dark:text-amber-300">Desktop &amp; Web Tokenizer — Action Required</p>
-                <p className="text-sm text-amber-900 dark:text-amber-200">
-                  These legacy solutions are not supported with Ingenico Tetra devices.
-                </p>
-                <p className="text-sm text-amber-900 dark:text-amber-200">
-                  <strong>Action:</strong> Requires reintegration to <strong>CardPointe Integrated Terminal</strong> and a new Ingenico Tetra device.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Section 6: Third-party processor callout — shown when processor is 3rd Party */}
+      {/* Section 5: Third-party processor callout — shown when processor is 3rd Party */}
       {isThirdParty && (
         <div className="rounded-2xl border-2 border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20 overflow-hidden shadow-sm" data-testid="third-party-processor-alert">
           <div className="px-5 py-2.5 border-b border-amber-200 dark:border-amber-700 bg-amber-100/60 dark:bg-amber-900/30 flex items-center gap-2">
