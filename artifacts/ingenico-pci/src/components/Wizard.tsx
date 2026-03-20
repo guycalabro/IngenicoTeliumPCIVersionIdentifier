@@ -500,10 +500,27 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
 
       {/* P2PE Compliance Deadlines — grouped by date */}
       <div className="bg-card rounded-2xl border shadow-sm overflow-hidden">
-        <div className="px-5 py-3 border-b bg-muted/30">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">P2PE Compliance Deadlines</h3>
-          <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-            After these dates, devices may continue to process transactions but will no longer qualify under a P2PE Solution for reduced PCI DSS validation. Merchants may need to complete a more extensive PCI Self-Assessment Questionnaire (SAQ).
+        <div className="px-5 py-4 border-b bg-muted/30">
+          <h3 className="text-base font-bold text-foreground">What happens on the deadline date?</h3>
+          <p className="text-sm text-muted-foreground mt-1 mb-3 leading-relaxed">
+            On each deadline below, the corresponding app version loses its P2PE listing. Here's what that means for the merchant:
+          </p>
+          <ul className="space-y-1.5 text-sm">
+            <li className="flex items-start gap-2">
+              <span className="text-red-500 font-bold mt-0.5 shrink-0">✗</span>
+              <span className="text-foreground"><strong>P2PE solution coverage ends</strong> — the device no longer qualifies under a validated P2PE solution.</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-red-500 font-bold mt-0.5 shrink-0">✗</span>
+              <span className="text-foreground"><strong>Reduced PCI DSS scope is lost</strong> — merchants can no longer use the shorter SAQ P2PE form.</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-red-500 font-bold mt-0.5 shrink-0">✗</span>
+              <span className="text-foreground"><strong>Full SAQ required</strong> — merchants must complete a more extensive Self-Assessment Questionnaire, increasing compliance burden.</span>
+            </li>
+          </ul>
+          <p className="text-xs text-muted-foreground mt-3 leading-relaxed">
+            Note: Devices may continue to process transactions after these dates, but merchants lose the reduced-scope P2PE benefit.
           </p>
         </div>
         <div className="divide-y">
