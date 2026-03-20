@@ -3,6 +3,7 @@
 import ipp320Img from '@assets/iPP320_1773878220112.png';
 import isc250Img from '@assets/isc250_1773878220112.png';
 import ismp4Img from '@assets/iSMP4_(2)_1774035599486.png';
+import lane3600Img from '@assets/Lane3600_1774036398376.png';
 import lane7000Img from '@assets/Lane_7000_1773878220113.png';
 import link2500Img from '@assets/Link_2500LE_1773878220112.jpg';
 import desk2600Img from '@assets/Desk2600_1773878220112.jpg';
@@ -259,11 +260,11 @@ export interface RecommendedDeviceInfo {
 export const RECOMMENDED_DEVICES: Record<string, RecommendedDeviceInfo> = {
   'Lane3600': {
     name: 'Lane3600',
-    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/l/a/n/e/lane3600_1.jpg',
+    imageUrl: lane3600Img,
   },
   'Lane3600 (confirm with CardConnect)': {
     name: 'Lane3600',
-    imageUrl: 'https://www.barcodesinc.com/media/catalog/product/cache/9ae97951248877eaf8c69ad5e4e58826/l/a/n/e/lane3600_1.jpg',
+    imageUrl: lane3600Img,
   },
   'Lane7000 / Lane8000': {
     name: 'Lane7000 / Lane8000',
