@@ -661,7 +661,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
         hasExpired
           ? "border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/20"
           : isWarning
-          ? "border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/40"
+          ? "border-yellow-300 dark:border-yellow-700 bg-white dark:bg-slate-900"
           : "border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950/20"
       )}>
         <div className={cn(
@@ -669,7 +669,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
           hasExpired
             ? "border-red-200 dark:border-red-800 bg-red-100/60 dark:bg-red-900/30"
             : isWarning
-            ? "border-slate-300 dark:border-slate-600 bg-slate-100/80 dark:bg-slate-800/60"
+            ? "border-yellow-300 dark:border-yellow-700 bg-yellow-100 dark:bg-yellow-900/40"
             : "border-green-200 dark:border-green-800 bg-green-100/60 dark:bg-green-900/30"
         )}>
           {hasExpired ? (
@@ -681,8 +681,8 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
             </>
           ) : isWarning ? (
             <>
-              <AlertCircle className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" data-testid="status-warning" />
-              <span className="text-sm font-bold text-slate-700 dark:text-slate-200">Approaching Deadline — Plan Upgrade Soon</span>
+              <AlertCircle className="w-4 h-4 text-yellow-600 dark:text-yellow-400 shrink-0" data-testid="status-warning" />
+              <span className="text-sm font-bold text-yellow-800 dark:text-yellow-300">Approaching Deadline — Plan Upgrade Soon</span>
             </>
           ) : (
             <>
