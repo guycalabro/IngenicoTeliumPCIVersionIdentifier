@@ -83,7 +83,7 @@ export function Wizard() {
               <h1 className="text-2xl md:text-3xl font-bold text-foreground mt-1">
                 {step === 1 && "Select Device Model"}
                 {step === 2 && "Enter Part Number"}
-                {step === 3 && "Compliance Status"}
+                {step === 3 && "Important Compliance Dates"}
               </h1>
             </div>
           </div>
