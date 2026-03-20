@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ChevronRight, AlertCircle, ArrowLeft, RotateCcw, CheckCircle2, Phone, ShieldAlert, Monitor, CalendarDays, Ban } from "lucide-react";
+import { Search, ChevronRight, AlertCircle, ArrowLeft, RotateCcw, CheckCircle2, Phone, ShieldAlert, Monitor, CalendarDays, Ban, HelpCircle, ChevronDown, ChevronUp } from "lucide-react";
 import { isBefore } from "date-fns";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +11,7 @@ import { DeviceCard } from "./DeviceCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import partNumberLabelImg from "@assets/Part_Number_Highlighted_1774034488702.jpg";
 
 const slideVariants = {
   enter: (direction: number) => ({
@@ -37,6 +38,7 @@ export function Wizard() {
   const [partNumber, setPartNumber] = useState<string | null>(null);
 
   const [searchQuery, setSearchQuery] = useState("");
+  const [showLabelHint, setShowLabelHint] = useState(false);
 
   const navigateTo = (newStep: number) => {
     setDirection(newStep > step ? 1 : -1);
@@ -133,58 +135,112 @@ export function Wizard() {
             )}
 
             {step === 2 && (
-              <div className="max-w-2xl mx-auto bg-card rounded-2xl shadow-xl border overflow-hidden flex flex-col h-[500px]" data-testid="step-part-number">
-                <div className="p-4 border-b bg-muted/30">
-                  <div className="relative">
-                    <Search className="absolute left-4 top-3.5 h-5 w-5 text-muted-foreground" />
-                    <Input
-                      placeholder="Search part numbers..."
-                      className="pl-12 py-6 text-lg border-2 focus-visible:ring-primary/20 bg-background"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      autoFocus
-                      data-testid="input-part-number-search"
-                    />
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-3 px-2">
-                    Showing part numbers for <span className="font-semibold text-foreground">{DEVICES.find(d => d.id === device)?.name}</span>
-                  </p>
-                </div>
+              <div className="max-w-2xl mx-auto flex flex-col gap-3" data-testid="step-part-number">
 
-                <div className="flex-1 overflow-y-auto p-2">
-                  {filteredParts.length === 0 ? (
-                    <div className="h-full flex flex-col items-center justify-center text-muted-foreground">
-                      <AlertCircle className="w-12 h-12 mb-4 opacity-20" />
-                      <p>No part numbers found matching "{searchQuery}"</p>
+                {/* Label hint — collapsible image showing where to find part number */}
+                <div className="bg-card rounded-2xl border shadow-sm overflow-hidden">
+                  <button
+                    onClick={() => setShowLabelHint(v => !v)}
+                    className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-muted/40 transition-colors"
+                    aria-expanded={showLabelHint}
+                  >
+                    <div className="flex items-center gap-2">
+                      <HelpCircle className="w-4 h-4 text-primary shrink-0" />
+                      <span className="text-sm font-medium text-foreground">Where do I find the part number?</span>
                     </div>
-                  ) : (
-                    <div className="grid gap-1">
-                      {filteredParts.map((p) => (
-                        <div
-                          key={p.part}
-                          onClick={() => {
-                            setPartNumber(p.part);
-                            navigateTo(3);
-                          }}
-                          data-testid={`part-number-${p.part}`}
-                          className={cn(
-                            "flex items-center justify-between p-4 rounded-xl cursor-pointer transition-colors border border-transparent",
-                            partNumber === p.part
-                              ? "bg-primary/10 border-primary/20 text-primary font-medium"
-                              : "hover:bg-muted/50 hover:border-border"
-                          )}
-                        >
-                          <span className="text-lg">{p.part}</span>
-                          <div className="flex items-center gap-2">
-                            {p.versions.map(v => (
-                              <Badge key={v} variant="outline" className="bg-background text-xs text-muted-foreground uppercase">{v}</Badge>
-                            ))}
-                            <ChevronRight className="w-5 h-5 text-muted-foreground/50" />
-                          </div>
-                        </div>
-                      ))}
+                    {showLabelHint
+                      ? <ChevronUp className="w-4 h-4 text-muted-foreground shrink-0" />
+                      : <ChevronDown className="w-4 h-4 text-muted-foreground shrink-0" />
+                    }
+                  </button>
+                  {showLabelHint && (
+                    <div className="border-t px-4 pb-4 pt-3 bg-muted/20">
+                      <p className="text-xs text-muted-foreground mb-3">
+                        The part number is printed on the <strong>back label</strong> of the device, below the barcode — highlighted in blue below.
+                      </p>
+                      <img
+                        src={partNumberLabelImg}
+                        alt="Back label of an Ingenico device with the part number highlighted in a blue box"
+                        className="w-full max-w-sm mx-auto rounded-xl border shadow-sm object-contain"
+                      />
                     </div>
                   )}
+                </div>
+
+                {/* Search card */}
+                <div className="bg-card rounded-2xl shadow-xl border overflow-hidden flex flex-col h-[480px]">
+                  <div className="p-4 border-b bg-muted/30">
+                    <div className="relative">
+                      <Search className="absolute left-4 top-3.5 h-5 w-5 text-muted-foreground" />
+                      <Input
+                        placeholder="Search part numbers..."
+                        className="pl-12 py-6 text-lg border-2 focus-visible:ring-primary/20 bg-background"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        autoFocus
+                        data-testid="input-part-number-search"
+                      />
+                    </div>
+                    <p className="text-sm text-muted-foreground mt-3 px-2">
+                      Showing part numbers for <span className="font-semibold text-foreground">{DEVICES.find(d => d.id === device)?.name}</span>
+                    </p>
+                  </div>
+
+                  <div className="flex-1 overflow-y-auto p-2">
+                    {filteredParts.length === 0 ? (
+                      <div className="h-full flex flex-col items-center justify-center text-muted-foreground">
+                        <AlertCircle className="w-12 h-12 mb-4 opacity-20" />
+                        <p>No part numbers found matching "{searchQuery}"</p>
+                      </div>
+                    ) : (
+                      <div className="grid gap-1">
+                        {filteredParts.map((p) => (
+                          <div
+                            key={p.part}
+                            onClick={() => {
+                              setPartNumber(p.part);
+                              navigateTo(3);
+                            }}
+                            data-testid={`part-number-${p.part}`}
+                            className={cn(
+                              "flex items-center justify-between p-4 rounded-xl cursor-pointer transition-colors border border-transparent",
+                              partNumber === p.part
+                                ? "bg-primary/10 border-primary/20 text-primary font-medium"
+                                : "hover:bg-muted/50 hover:border-border"
+                            )}
+                          >
+                            <span className="text-lg">{p.part}</span>
+                            <div className="flex items-center gap-2">
+                              {p.versions.map(v => (
+                                <Badge key={v} variant="outline" className="bg-background text-xs text-muted-foreground uppercase">{v}</Badge>
+                              ))}
+                              <ChevronRight className="w-5 h-5 text-muted-foreground/50" />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Unknown option — fixed at the bottom of the card */}
+                  <div className="border-t bg-muted/20">
+                    <div
+                      onClick={() => {
+                        setPartNumber('UNKNOWN');
+                        navigateTo(3);
+                      }}
+                      data-testid="part-number-unknown"
+                      className="flex items-center justify-between px-4 py-3.5 cursor-pointer hover:bg-muted/40 transition-colors"
+                    >
+                      <div className="flex items-center gap-2">
+                        <HelpCircle className="w-4 h-4 text-muted-foreground shrink-0" />
+                        <span className="text-sm font-medium text-muted-foreground">
+                          Part number unknown / not sure
+                        </span>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-muted-foreground/50" />
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
@@ -239,6 +295,107 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
   const partInfo = PART_NUMBERS.find(p => p.part === partNumber);
   const recommended = getRecommendedDevice(partNumber, device);
   const recommendedInfo = RECOMMENDED_DEVICES[recommended];
+
+  if (partNumber === 'UNKNOWN') {
+    const unknownRecommended = getRecommendedDevice('UNKNOWN', device);
+    const unknownRecommendedInfo = RECOMMENDED_DEVICES[unknownRecommended];
+    return (
+      <div className="space-y-4" data-testid="results-view-unknown">
+
+        {/* Configuration header */}
+        <div className="bg-slate-900 text-white rounded-2xl px-5 py-4 shadow-lg">
+          <div className="flex items-center justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-slate-400 text-xs font-semibold uppercase tracking-widest mb-0.5">Configuration</p>
+              <h2 className="text-2xl font-bold leading-tight truncate">{DEVICES.find(d => d.id === device)?.name}</h2>
+              <div className="flex flex-wrap gap-2 mt-2 text-xs">
+                <span className="bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700 text-slate-400 italic">
+                  Part number unknown
+                </span>
+              </div>
+            </div>
+            <div className="bg-slate-700 border border-slate-500 text-slate-300 px-3 py-1.5 rounded-xl text-center shrink-0">
+              <span className="block text-[9px] uppercase font-bold tracking-widest opacity-70">PCI</span>
+              <span className="text-xl font-black leading-none">?</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Unknown warning */}
+        <div className="rounded-2xl border-2 border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20 overflow-hidden shadow-sm">
+          <div className="px-5 py-2.5 border-b border-amber-200 dark:border-amber-700 bg-amber-100/60 dark:bg-amber-900/30 flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+            <span className="text-sm font-bold text-amber-700 dark:text-amber-300">Part Number Unknown — Treat as PCI V3</span>
+          </div>
+          <div className="px-5 py-4 space-y-2">
+            <p className="text-sm text-amber-900 dark:text-amber-200">
+              Because the part number could not be identified, per compliance guidelines this device should be treated as <strong>PCI V3</strong> — the most restrictive scenario.
+            </p>
+            <p className="text-sm text-amber-900 dark:text-amber-200">
+              <strong>PCI V3 non-compliance date: April 30, 2026</strong> — this deadline has passed. Devices may still process transactions but no longer qualify under a P2PE solution for reduced PCI DSS scope.
+            </p>
+            <p className="text-sm text-red-700 dark:text-red-400 font-semibold">
+              Action: Begin upgrade planning immediately.
+            </p>
+          </div>
+        </div>
+
+        {/* Device Lifecycle Milestones */}
+        <div className="bg-card rounded-2xl border shadow-sm overflow-hidden">
+          <div className="px-5 py-3 border-b bg-muted/30 flex items-center gap-2">
+            <CalendarDays className="w-4 h-4 text-muted-foreground" />
+            <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Device Lifecycle Milestones</h3>
+          </div>
+          <div className="divide-y">
+            <div className="flex items-center justify-between gap-4 px-5 py-3">
+              <div className="flex items-center gap-3">
+                <div className="w-2 h-2 rounded-full bg-slate-400 shrink-0" />
+                <p className="text-sm text-foreground">No additional bug fixes can be deployed</p>
+              </div>
+              <span className="text-sm font-semibold text-slate-600 dark:text-slate-400 shrink-0">Dec 31, 2027</span>
+            </div>
+            <div className="flex items-center justify-between gap-4 px-5 py-3">
+              <div className="flex items-center gap-3">
+                <div className="w-2 h-2 rounded-full bg-red-400 shrink-0" />
+                <p className="text-sm text-foreground">Hardware becomes inoperable</p>
+              </div>
+              <span className="text-sm font-semibold text-red-600 dark:text-red-400 shrink-0">Oct 7, 2029</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Recommended Upgrade */}
+        <div className="rounded-2xl border-2 border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/20 overflow-hidden shadow-sm">
+          <div className="px-5 py-2.5 border-b border-red-200 dark:border-red-800 bg-red-100/60 dark:bg-red-900/30 flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
+            <span className="text-sm font-bold text-red-700 dark:text-red-300">Action Required — Begin Upgrades Immediately</span>
+          </div>
+          <div className="px-5 py-4 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              {unknownRecommendedInfo && (
+                <div className="bg-white dark:bg-slate-800 rounded-xl p-2 border border-border/50 shadow-sm shrink-0">
+                  <RecommendedDeviceImage imageUrl={unknownRecommendedInfo.imageUrl} name={unknownRecommendedInfo.name} />
+                </div>
+              )}
+              <div>
+                <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider mb-0.5">Recommended Upgrade</p>
+                <p className="text-lg font-bold text-foreground leading-tight">{unknownRecommendedInfo?.name ?? unknownRecommended}</p>
+                <p className="text-xs text-muted-foreground mt-0.5">Ingenico TETRA Series</p>
+              </div>
+            </div>
+            <button
+              className="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm bg-red-600 hover:bg-red-700 text-white transition-all"
+              data-testid="button-contact-rep-unknown"
+            >
+              <Phone className="w-4 h-4" />
+              Contact Your Rep
+            </button>
+          </div>
+        </div>
+
+      </div>
+    );
+  }
 
   if (!partInfo || complianceRecords.length === 0) {
     return (
