@@ -706,7 +706,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
         hasExpired
           ? "border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/20"
           : isWarning
-          ? "border-yellow-300 dark:border-yellow-700 bg-white dark:bg-slate-900"
+          ? "border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20"
           : "border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950/20"
       )}>
         <div className={cn(
@@ -714,7 +714,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
           hasExpired
             ? "border-red-200 dark:border-red-800 bg-red-100/60 dark:bg-red-900/30"
             : isWarning
-            ? "border-yellow-300 dark:border-yellow-700 bg-yellow-100 dark:bg-yellow-900/40"
+            ? "border-amber-200 dark:border-amber-700 bg-amber-100/60 dark:bg-amber-900/30"
             : "border-green-200 dark:border-green-800 bg-green-100/60 dark:bg-green-900/30"
         )}>
           {hasExpired ? (
@@ -726,8 +726,8 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
             </>
           ) : isWarning ? (
             <>
-              <AlertCircle className="w-4 h-4 text-yellow-600 dark:text-yellow-400 shrink-0" data-testid="status-warning" />
-              <span className="text-sm font-bold text-yellow-800 dark:text-yellow-300">Approaching Deadline — Plan Upgrade Soon</span>
+              <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" data-testid="status-warning" />
+              <span className="text-sm font-bold text-amber-700 dark:text-amber-300">Approaching Deadline — Plan Upgrade Soon</span>
             </>
           ) : (
             <>
@@ -760,6 +760,8 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
               "shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all",
               hasExpired
                 ? "bg-red-600 hover:bg-red-700 text-white"
+                : isWarning
+                ? "bg-amber-600 hover:bg-amber-700 text-white"
                 : "bg-primary hover:bg-primary/90 text-primary-foreground"
             )}
             data-testid="button-contact-rep"
