@@ -305,6 +305,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
         {/* Configuration header */}
         <div className="bg-slate-900 text-white rounded-2xl px-5 py-4 shadow-lg">
           <div className="flex items-center justify-between gap-4">
+            {/* Left: device name + part */}
             <div className="min-w-0">
               <p className="text-slate-400 text-xs font-semibold uppercase tracking-widest mb-0.5">Configuration</p>
               <h2 className="text-2xl font-bold leading-tight truncate">{DEVICES.find(d => d.id === device)?.name}</h2>
@@ -314,27 +315,30 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
                 </span>
               </div>
             </div>
+
+            {/* Middle: Device Lifecycle Milestones */}
+            <div className="shrink-0 border-l border-r border-slate-700/60 px-5 py-1" data-testid="lifecycle-milestones">
+              <p className="text-slate-500 text-[10px] font-semibold uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                <CalendarDays className="w-3 h-3" /> Device Lifecycle
+              </p>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
+                  <span className="text-slate-400">No further bug fixes</span>
+                </div>
+                <span className="text-slate-300 font-semibold whitespace-nowrap">Dec 31, 2027</span>
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <div className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
+                  <span className="text-slate-400">Hardware inoperable</span>
+                </div>
+                <span className="text-red-400 font-semibold whitespace-nowrap">Oct 7, 2029</span>
+              </div>
+            </div>
+
+            {/* Right: PCI unknown badge */}
             <div className="bg-slate-700 border border-slate-500 text-slate-300 px-3 py-1.5 rounded-xl text-center shrink-0">
               <span className="block text-[9px] uppercase font-bold tracking-widest opacity-70">PCI</span>
               <span className="text-xl font-black leading-none">?</span>
-            </div>
-          </div>
-          {/* Device Lifecycle Milestones — same for all models */}
-          <div className="mt-3 pt-3 border-t border-slate-700/60" data-testid="lifecycle-milestones">
-            <p className="text-slate-500 text-[10px] font-semibold uppercase tracking-widest mb-2 flex items-center gap-1.5">
-              <CalendarDays className="w-3 h-3" /> Device Lifecycle
-            </p>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs">
-              <div className="flex items-center gap-1.5">
-                <div className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
-                <span className="text-slate-400">No further bug fixes</span>
-              </div>
-              <span className="text-slate-300 font-semibold">Dec 31, 2027</span>
-              <div className="flex items-center gap-1.5">
-                <div className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
-                <span className="text-slate-400">Hardware inoperable</span>
-              </div>
-              <span className="text-red-400 font-semibold">Oct 7, 2029</span>
             </div>
           </div>
         </div>
@@ -445,6 +449,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
       {/* Section 1: Configuration — compact dark header */}
       <div className="bg-slate-900 text-white rounded-2xl px-5 py-4 shadow-lg">
         <div className="flex items-center justify-between gap-4">
+          {/* Left: device name + part */}
           <div className="min-w-0">
             <p className="text-slate-400 text-xs font-semibold uppercase tracking-widest mb-0.5">Configuration</p>
             <h2 className="text-2xl font-bold leading-tight truncate" data-testid="text-device-name">
@@ -457,6 +462,27 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
               </span>
             </div>
           </div>
+
+          {/* Middle: Device Lifecycle Milestones */}
+          <div className="shrink-0 border-l border-r border-slate-700/60 px-5 py-1" data-testid="lifecycle-milestones">
+            <p className="text-slate-500 text-[10px] font-semibold uppercase tracking-widest mb-2 flex items-center gap-1.5">
+              <CalendarDays className="w-3 h-3" /> Device Lifecycle
+            </p>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
+              <div className="flex items-center gap-1.5 whitespace-nowrap">
+                <div className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
+                <span className="text-slate-400">No further bug fixes</span>
+              </div>
+              <span className="text-slate-300 font-semibold whitespace-nowrap">Dec 31, 2027</span>
+              <div className="flex items-center gap-1.5 whitespace-nowrap">
+                <div className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
+                <span className="text-slate-400">Hardware inoperable</span>
+              </div>
+              <span className="text-red-400 font-semibold whitespace-nowrap">Oct 7, 2029</span>
+            </div>
+          </div>
+
+          {/* Right: PCI version badges */}
           <div className="flex gap-2 shrink-0">
             {partInfo.versions.map(v => (
               <div
@@ -468,24 +494,6 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
                 <span className="text-xl font-black leading-none">{v.toUpperCase()}</span>
               </div>
             ))}
-          </div>
-        </div>
-        {/* Device Lifecycle Milestones — same for all models */}
-        <div className="mt-3 pt-3 border-t border-slate-700/60" data-testid="lifecycle-milestones">
-          <p className="text-slate-500 text-[10px] font-semibold uppercase tracking-widest mb-2 flex items-center gap-1.5">
-            <CalendarDays className="w-3 h-3" /> Device Lifecycle
-          </p>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs">
-            <div className="flex items-center gap-1.5">
-              <div className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
-              <span className="text-slate-400">No further bug fixes</span>
-            </div>
-            <span className="text-slate-300 font-semibold">Dec 31, 2027</span>
-            <div className="flex items-center gap-1.5">
-              <div className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
-              <span className="text-slate-400">Hardware inoperable</span>
-            </div>
-            <span className="text-red-400 font-semibold">Oct 7, 2029</span>
           </div>
         </div>
       </div>
