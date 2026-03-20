@@ -344,16 +344,16 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
         </div>
 
         {/* Unknown warning */}
-        <div className="rounded-2xl border-2 border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20 overflow-hidden shadow-sm">
-          <div className="px-5 py-2.5 border-b border-amber-200 dark:border-amber-700 bg-amber-100/60 dark:bg-amber-900/30 flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-            <span className="text-sm font-bold text-amber-700 dark:text-amber-300">Part Number Unknown — Treat as PCI V3</span>
+        <div className="rounded-2xl border-2 border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/40 overflow-hidden shadow-sm">
+          <div className="px-5 py-2.5 border-b border-slate-300 dark:border-slate-600 bg-slate-100/80 dark:bg-slate-800/60 flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-primary dark:text-primary/80 shrink-0" />
+            <span className="text-sm font-bold text-slate-700 dark:text-slate-200">Part Number Unknown — Treat as PCI V3</span>
           </div>
           <div className="px-5 py-4 space-y-2">
-            <p className="text-sm text-amber-900 dark:text-amber-200">
+            <p className="text-sm text-slate-600 dark:text-slate-300">
               Because the part number could not be identified, per compliance guidelines this device should be treated as <strong>PCI V3</strong> — the most restrictive scenario.
             </p>
-            <p className="text-sm text-amber-900 dark:text-amber-200">
+            <p className="text-sm text-slate-600 dark:text-slate-300">
               <strong>PCI V3 non-compliance date: April 30, 2026</strong> — this deadline has passed. Devices may still process transactions but no longer qualify under a P2PE solution for reduced PCI DSS scope.
             </p>
             <p className="text-sm text-red-700 dark:text-red-400 font-semibold">
@@ -530,7 +530,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
                   <div className="flex items-center gap-3 min-w-0">
                     <div className={cn(
                       "w-2 h-2 rounded-full shrink-0",
-                      isPast ? "bg-red-500" : isNear ? "bg-amber-500" : dateKey === 'N/A' ? "bg-slate-400" : "bg-green-500"
+                      isPast ? "bg-red-500" : isNear ? "bg-slate-400" : dateKey === 'N/A' ? "bg-slate-400" : "bg-green-500"
                     )} />
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-foreground truncate" data-testid={`text-app-name-${groupIdx}`}>
@@ -551,12 +551,12 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
                     ) : (
                       <>
                         {(isPast || isNear) && (
-                          <AlertCircle className={cn("w-3.5 h-3.5 shrink-0", isPast ? "text-red-500" : "text-amber-500")} />
+                          <AlertCircle className={cn("w-3.5 h-3.5 shrink-0", isPast ? "text-red-500" : "text-slate-400")} />
                         )}
                         <span
                           className={cn(
                             "text-sm font-semibold",
-                            isPast ? "text-red-600 dark:text-red-400" : isNear ? "text-amber-600 dark:text-amber-400" : "text-foreground"
+                            isPast ? "text-red-600 dark:text-red-400" : isNear ? "text-slate-600 dark:text-slate-400" : "text-foreground"
                           )}
                           data-testid={`text-noncompliance-date-${groupIdx}`}
                         >
@@ -568,13 +568,13 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
                 </div>
                 {hasCIT16 && (
                   <div
-                    className="border-t border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-950/20 px-5 py-2.5 flex items-start gap-2"
+                    className="border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-5 py-2.5 flex items-start gap-2"
                     data-testid="root-cert-alert"
                   >
-                    <ShieldAlert className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5" />
+                    <ShieldAlert className="w-3.5 h-3.5 text-primary dark:text-primary/80 shrink-0 mt-0.5" />
                     <div className="text-xs space-y-0.5">
-                      <p className="font-bold text-orange-700 dark:text-orange-300">Root Certificate Update Required</p>
-                      <p className="text-orange-800 dark:text-orange-200">
+                      <p className="font-bold text-slate-700 dark:text-slate-200">Root Certificate Update Required</p>
+                      <p className="text-slate-600 dark:text-slate-300">
                         Mandatory software update for app version <strong>1.6</strong>. Devices must stay connected to power and network during the update.
                         Deployment window: <strong>April 6–10, 2026</strong> · Inoperable if not updated by: <strong>May 3, 2026</strong>
                       </p>
@@ -604,15 +604,15 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
         </label>
 
         {isThirdParty && (
-          <div className="border-t border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20 px-5 py-3.5" data-testid="third-party-processor-alert">
+          <div className="border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-5 py-3.5" data-testid="third-party-processor-alert">
             <div className="flex items-start gap-3">
-              <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-primary dark:text-primary/80 mt-0.5 shrink-0" />
               <div className="space-y-1">
-                <p className="text-sm font-bold text-amber-800 dark:text-amber-300">Third-Party Processor — Action Required</p>
-                <p className="text-sm text-amber-900 dark:text-amber-200">
+                <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Third-Party Processor — Action Required</p>
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   Ingenico Tetra devices are certified only for <strong>RPCT/North</strong> and <strong>RPCT/South</strong>. Configurations such as North/North, TSYS, and Vantiv are not supported.
                 </p>
-                <p className="text-sm text-amber-900 dark:text-amber-200">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   <strong>Action:</strong> Merchant must be repapered to an RPCT/North or RPCT/South and purchase a new Ingenico Tetra terminal.
                 </p>
               </div>
@@ -638,15 +638,15 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
         </label>
 
         {isTokenizer && (
-          <div className="border-t border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20 px-5 py-3.5" data-testid="tokenizer-callout">
+          <div className="border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-5 py-3.5" data-testid="tokenizer-callout">
             <div className="flex items-start gap-3">
-              <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-primary dark:text-primary/80 mt-0.5 shrink-0" />
               <div className="space-y-1">
-                <p className="text-sm font-bold text-amber-800 dark:text-amber-300">Desktop &amp; Web Tokenizer — Action Required</p>
-                <p className="text-sm text-amber-900 dark:text-amber-200">
+                <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Desktop &amp; Web Tokenizer — Action Required</p>
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   These legacy solutions are not supported with Ingenico Tetra devices.
                 </p>
-                <p className="text-sm text-amber-900 dark:text-amber-200">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   <strong>Action:</strong> Requires reintegration to <strong>CardPointe Integrated Terminal</strong> and a new Ingenico Tetra device.
                 </p>
               </div>
@@ -661,7 +661,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
         hasExpired
           ? "border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/20"
           : isWarning
-          ? "border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20"
+          ? "border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/40"
           : "border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950/20"
       )}>
         <div className={cn(
@@ -669,7 +669,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
           hasExpired
             ? "border-red-200 dark:border-red-800 bg-red-100/60 dark:bg-red-900/30"
             : isWarning
-            ? "border-amber-200 dark:border-amber-700 bg-amber-100/60 dark:bg-amber-900/30"
+            ? "border-slate-300 dark:border-slate-600 bg-slate-100/80 dark:bg-slate-800/60"
             : "border-green-200 dark:border-green-800 bg-green-100/60 dark:bg-green-900/30"
         )}>
           {hasExpired ? (
@@ -681,8 +681,8 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
             </>
           ) : isWarning ? (
             <>
-              <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" data-testid="status-warning" />
-              <span className="text-sm font-bold text-amber-700 dark:text-amber-300">Approaching Deadline — Plan Upgrade Soon</span>
+              <AlertCircle className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" data-testid="status-warning" />
+              <span className="text-sm font-bold text-slate-700 dark:text-slate-200">Approaching Deadline — Plan Upgrade Soon</span>
             </>
           ) : (
             <>
@@ -715,8 +715,6 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
               "shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all",
               hasExpired
                 ? "bg-red-600 hover:bg-red-700 text-white"
-                : isWarning
-                ? "bg-amber-600 hover:bg-amber-700 text-white"
                 : "bg-primary hover:bg-primary/90 text-primary-foreground"
             )}
             data-testid="button-contact-rep"
