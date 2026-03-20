@@ -349,20 +349,27 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
 
         {/* Configuration header */}
         <div className="bg-slate-900 text-white rounded-2xl px-5 py-4 shadow-lg">
-          <div className="flex items-center justify-between gap-4">
-            {/* Left: device name + part */}
-            <div className="min-w-0">
-              <p className="text-slate-400 text-xs font-semibold uppercase tracking-widest mb-0.5">Configuration</p>
-              <h2 className="text-2xl font-bold leading-tight truncate">{DEVICES.find(d => d.id === device)?.name}</h2>
-              <div className="flex flex-wrap gap-2 mt-2 text-xs">
-                <span className="bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700 text-slate-400 italic">
-                  Part number unknown
-                </span>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+            {/* Device name + part + PCI badge (mobile: side by side in top row) */}
+            <div className="min-w-0 flex items-start justify-between sm:block gap-3">
+              <div className="min-w-0">
+                <p className="text-slate-400 text-xs font-semibold uppercase tracking-widest mb-0.5">Configuration</p>
+                <h2 className="text-2xl font-bold leading-tight">{DEVICES.find(d => d.id === device)?.name}</h2>
+                <div className="flex flex-wrap gap-2 mt-2 text-xs">
+                  <span className="bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700 text-slate-400 italic">
+                    Part number unknown
+                  </span>
+                </div>
+              </div>
+              {/* PCI unknown badge — mobile only */}
+              <div className="bg-slate-700 border border-slate-500 text-slate-300 px-3 py-1.5 rounded-xl text-center shrink-0 sm:hidden">
+                <span className="block text-[9px] uppercase font-bold tracking-widest opacity-70">PCI</span>
+                <span className="text-xl font-black leading-none">?</span>
               </div>
             </div>
 
-            {/* Middle: Device Lifecycle Milestones */}
-            <div className="shrink-0 border-l border-r border-slate-700/60 px-5 py-1" data-testid="lifecycle-milestones">
+            {/* Device Lifecycle Milestones */}
+            <div className="border-t border-slate-700/60 pt-3 sm:border-t-0 sm:border-l sm:border-r sm:border-slate-700/60 sm:px-5 sm:py-1 sm:shrink-0" data-testid="lifecycle-milestones">
               <p className="text-slate-500 text-[10px] font-semibold uppercase tracking-widest mb-2 flex items-center gap-1.5">
                 <CalendarDays className="w-3 h-3" /> Device Lifecycle
               </p>
@@ -380,8 +387,8 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
               </div>
             </div>
 
-            {/* Right: PCI unknown badge */}
-            <div className="bg-slate-700 border border-slate-500 text-slate-300 px-3 py-1.5 rounded-xl text-center shrink-0">
+            {/* PCI unknown badge — desktop only */}
+            <div className="hidden sm:block bg-slate-700 border border-slate-500 text-slate-300 px-3 py-1.5 rounded-xl text-center shrink-0">
               <span className="block text-[9px] uppercase font-bold tracking-widest opacity-70">PCI</span>
               <span className="text-xl font-black leading-none">?</span>
             </div>
@@ -413,7 +420,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
             <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
             <span className="text-sm font-bold text-red-700 dark:text-red-300">Action Required — Begin Upgrades Immediately</span>
           </div>
-          <div className="px-5 py-4 flex items-center justify-between gap-4">
+          <div className="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-4">
               {unknownRecommendedInfo && (
                 <div className="bg-white dark:bg-slate-800 rounded-xl p-2 border border-border/50 shadow-sm shrink-0">
@@ -427,7 +434,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
               </div>
             </div>
             <button
-              className="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm bg-red-600 hover:bg-red-700 text-white transition-all"
+              className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm bg-red-600 hover:bg-red-700 text-white transition-all"
               data-testid="button-contact-rep-unknown"
             >
               <Phone className="w-4 h-4" />
@@ -493,23 +500,34 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
 
       {/* Section 1: Configuration — compact dark header */}
       <div className="bg-slate-900 text-white rounded-2xl px-5 py-4 shadow-lg">
-        <div className="flex items-center justify-between gap-4">
-          {/* Left: device name + part */}
-          <div className="min-w-0">
-            <p className="text-slate-400 text-xs font-semibold uppercase tracking-widest mb-0.5">Configuration</p>
-            <h2 className="text-2xl font-bold leading-tight truncate" data-testid="text-device-name">
-              {DEVICES.find(d => d.id === device)?.name}
-            </h2>
-            <div className="flex flex-wrap gap-2 mt-2 text-xs">
-              <span className="bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700 text-slate-200">
-                <span className="text-slate-400">Part</span>{' '}
-                <strong data-testid="text-part-number">{partNumber}</strong>
-              </span>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+          {/* Device name + part + PCI badge (mobile: side by side in top row) */}
+          <div className="min-w-0 flex items-start justify-between sm:block gap-3">
+            <div className="min-w-0">
+              <p className="text-slate-400 text-xs font-semibold uppercase tracking-widest mb-0.5">Configuration</p>
+              <h2 className="text-2xl font-bold leading-tight" data-testid="text-device-name">
+                {DEVICES.find(d => d.id === device)?.name}
+              </h2>
+              <div className="flex flex-wrap gap-2 mt-2 text-xs">
+                <span className="bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700 text-slate-200">
+                  <span className="text-slate-400">Part</span>{' '}
+                  <strong data-testid="text-part-number">{partNumber}</strong>
+                </span>
+              </div>
+            </div>
+            {/* PCI badges — mobile only (top-right corner) */}
+            <div className="flex gap-2 shrink-0 sm:hidden">
+              {partInfo.versions.map(v => (
+                <div key={v} className="bg-teal-500/25 border border-teal-400 text-white px-3 py-1.5 rounded-xl text-center">
+                  <span className="block text-[9px] uppercase font-bold tracking-widest opacity-70">PCI</span>
+                  <span className="text-xl font-black leading-none">{v.toUpperCase()}</span>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Middle: Device Lifecycle Milestones */}
-          <div className="shrink-0 border-l border-r border-slate-700/60 px-5 py-1" data-testid="lifecycle-milestones">
+          {/* Device Lifecycle Milestones */}
+          <div className="border-t border-slate-700/60 pt-3 sm:border-t-0 sm:border-l sm:border-r sm:border-slate-700/60 sm:px-5 sm:py-1 sm:shrink-0" data-testid="lifecycle-milestones">
             <p className="text-slate-500 text-[10px] font-semibold uppercase tracking-widest mb-2 flex items-center gap-1.5">
               <CalendarDays className="w-3 h-3" /> Device Lifecycle
             </p>
@@ -527,8 +545,8 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
             </div>
           </div>
 
-          {/* Right: PCI version badges */}
-          <div className="flex gap-2 shrink-0">
+          {/* PCI version badges — desktop only */}
+          <div className="hidden sm:flex gap-2 shrink-0">
             {partInfo.versions.map(v => (
               <div
                 key={v}
@@ -737,7 +755,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
           )}
         </div>
 
-        <div className="px-5 py-4 flex items-center justify-between gap-4">
+        <div className="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-4">
             {recommendedInfo && (
               <div className="bg-white dark:bg-slate-800 rounded-xl p-2 border border-border/50 shadow-sm shrink-0">
@@ -757,7 +775,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
           </div>
           <button
             className={cn(
-              "shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all",
+              "w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all",
               hasExpired
                 ? "bg-red-600 hover:bg-red-700 text-white"
                 : "bg-primary hover:bg-primary/90 text-primary-foreground"
