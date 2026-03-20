@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, ChevronRight, AlertCircle, ArrowLeft, RotateCcw, CheckCircle2, Phone, ShieldAlert, Monitor, CalendarDays, Ban, HelpCircle, ChevronDown, ChevronUp } from "lucide-react";
 import { isBefore } from "date-fns";
@@ -44,6 +44,10 @@ export function Wizard() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showLabelHint, setShowLabelHint] = useState(false);
 
+  useEffect(() => {
+    setShowLabelHint(false);
+  }, [device]);
+
   const navigateTo = (newStep: number) => {
     setDirection(newStep > step ? 1 : -1);
     setStep(newStep);
@@ -54,6 +58,7 @@ export function Wizard() {
     setDevice(null);
     setPartNumber(null);
     setSearchQuery("");
+    setShowLabelHint(false);
     setStep(1);
   };
 
