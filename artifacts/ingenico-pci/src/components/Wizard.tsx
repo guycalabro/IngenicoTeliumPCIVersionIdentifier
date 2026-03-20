@@ -498,40 +498,6 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
         </div>
       </div>
 
-      {/* Desktop / Web Tokenizer toggle */}
-      <div className="bg-card rounded-2xl border shadow-sm overflow-hidden" data-testid="tokenizer-section">
-        <label className="flex items-center gap-3 px-5 py-3.5 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={isTokenizer}
-            onChange={e => setIsTokenizer(e.target.checked)}
-            className="w-4 h-4 rounded accent-primary cursor-pointer"
-            data-testid="checkbox-tokenizer"
-          />
-          <Monitor className="w-4 h-4 text-muted-foreground shrink-0" />
-          <span className="text-sm font-medium text-foreground">
-            Using Desktop Tokenizer or Web Tokenizer?
-          </span>
-        </label>
-
-        {isTokenizer && (
-          <div className="border-t border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20 px-5 py-3.5" data-testid="tokenizer-callout">
-            <div className="flex items-start gap-3">
-              <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
-              <div className="space-y-1">
-                <p className="text-sm font-bold text-amber-800 dark:text-amber-300">Desktop &amp; Web Tokenizer — Action Required</p>
-                <p className="text-sm text-amber-900 dark:text-amber-200">
-                  These legacy solutions are not supported with Ingenico Tetra devices.
-                </p>
-                <p className="text-sm text-amber-900 dark:text-amber-200">
-                  <strong>Action:</strong> Requires reintegration to <strong>CardPointe Integrated Terminal</strong> and a new Ingenico Tetra device.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
       {/* P2PE Compliance Deadlines — grouped by date */}
       <div className="bg-card rounded-2xl border shadow-sm overflow-hidden">
         <div className="px-5 py-3 border-b bg-muted/30">
@@ -648,6 +614,40 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
                 </p>
                 <p className="text-sm text-amber-900 dark:text-amber-200">
                   <strong>Action:</strong> Merchant must be repapered to an RPCT/North or RPCT/South and purchase a new Ingenico Tetra terminal.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Desktop / Web Tokenizer toggle */}
+      <div className="bg-card rounded-2xl border shadow-sm overflow-hidden" data-testid="tokenizer-section">
+        <label className="flex items-center gap-3 px-5 py-3.5 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={isTokenizer}
+            onChange={e => setIsTokenizer(e.target.checked)}
+            className="w-4 h-4 rounded accent-primary cursor-pointer"
+            data-testid="checkbox-tokenizer"
+          />
+          <Monitor className="w-4 h-4 text-muted-foreground shrink-0" />
+          <span className="text-sm font-medium text-foreground">
+            Using Desktop Tokenizer or Web Tokenizer?
+          </span>
+        </label>
+
+        {isTokenizer && (
+          <div className="border-t border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20 px-5 py-3.5" data-testid="tokenizer-callout">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-amber-800 dark:text-amber-300">Desktop &amp; Web Tokenizer — Action Required</p>
+                <p className="text-sm text-amber-900 dark:text-amber-200">
+                  These legacy solutions are not supported with Ingenico Tetra devices.
+                </p>
+                <p className="text-sm text-amber-900 dark:text-amber-200">
+                  <strong>Action:</strong> Requires reintegration to <strong>CardPointe Integrated Terminal</strong> and a new Ingenico Tetra device.
                 </p>
               </div>
             </div>
