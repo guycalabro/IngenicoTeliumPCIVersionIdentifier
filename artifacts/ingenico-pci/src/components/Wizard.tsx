@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import partNumberLabelImg from "@assets/Part_Number_Highlighted_1774034488702.jpg";
 import ippStickerImg from "@assets/iPP320_Part_No_Sticker_1774042298872.jpg";
 import isc250StickerImg from "@assets/iSC250_Part_No_Sticker_1774042552283.jpg";
+import ismp4StickerImg from "@assets/iSMP4_Part_No_Sticer_1774042663755.jpg";
 
 const slideVariants = {
   enter: (direction: number) => ({
@@ -162,11 +163,13 @@ export function Wizard() {
                           ? <>The part number is printed on the <strong>back label</strong> of the device — it appears at the top of the sticker, above the serial number (e.g. <strong>IPP320-31T3494A</strong>).</>
                           : device === 'iSC Touch 250'
                           ? <>The part number is printed on the <strong>back label</strong> of the device — it appears at the top left of the sticker, highlighted in the blue box (e.g. <strong>ISC250-31T2591B</strong>).</>
+                          : device === 'iSMP4'
+                          ? <>The part number is printed on the <strong>label on the back</strong> of the device — it appears in large text between the two barcodes, highlighted in the blue box (e.g. <strong>IMP627 11P3554C</strong>).</>
                           : <>The part number is printed on the <strong>back label</strong> of the device, below the barcode — highlighted in blue below.</>
                         }
                       </p>
                       <img
-                        src={device === 'iPP320/iPP350' ? ippStickerImg : device === 'iSC Touch 250' ? isc250StickerImg : partNumberLabelImg}
+                        src={device === 'iPP320/iPP350' ? ippStickerImg : device === 'iSC Touch 250' ? isc250StickerImg : device === 'iSMP4' ? ismp4StickerImg : partNumberLabelImg}
                         alt="Back label of an Ingenico device showing the part number location"
                         className="w-full max-w-sm mx-auto rounded-xl border shadow-sm object-contain"
                       />
