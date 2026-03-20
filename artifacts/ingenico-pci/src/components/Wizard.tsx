@@ -16,6 +16,7 @@ import ippStickerImg from "@assets/iPP320_Part_No_Sticker_1774042298872.jpg";
 import isc250StickerImg from "@assets/iSC250_Part_No_Sticker_1774042552283.jpg";
 import ismp4StickerImg from "@assets/iSMP4_Part_No_Sticer_1774042663755.jpg";
 import ipp320FullImg from "@assets/iPP320_Part_No_Full_1774042903157.jpg";
+import isc250FullImg from "@assets/iSC250_Part_No_Full_1774043158544.jpg";
 
 const slideVariants = {
   enter: (direction: number) => ({
@@ -175,28 +176,28 @@ export function Wizard() {
                         }
                       </p>
 
-                      {device === 'iPP320/iPP350' ? (
+                      {(device === 'iPP320/iPP350' || device === 'iSC Touch 250') ? (
                         <div className="flex flex-col sm:flex-row gap-3 items-start">
                           <div className="flex-1 min-w-0">
                             <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 text-center">Back of device</p>
                             <img
-                              src={ipp320FullImg}
-                              alt="Back of the iPP320 showing the Ingenico sticker location outlined in blue at the bottom"
+                              src={device === 'iPP320/iPP350' ? ipp320FullImg : isc250FullImg}
+                              alt={`Back of the ${device} showing the Ingenico sticker location outlined in blue`}
                               className="w-full max-w-[180px] mx-auto rounded-xl border shadow-sm object-contain"
                             />
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 text-center">Sticker close-up</p>
                             <img
-                              src={ippStickerImg}
-                              alt="Close-up of the iPP320 part number sticker"
+                              src={device === 'iPP320/iPP350' ? ippStickerImg : isc250StickerImg}
+                              alt={`Close-up of the ${device} part number sticker`}
                               className="w-full max-w-[180px] mx-auto rounded-xl border shadow-sm object-contain"
                             />
                           </div>
                         </div>
                       ) : (
                         <img
-                          src={device === 'iSC Touch 250' ? isc250StickerImg : device === 'iSMP4' ? ismp4StickerImg : partNumberLabelImg}
+                          src={device === 'iSMP4' ? ismp4StickerImg : partNumberLabelImg}
                           alt="Back label of an Ingenico device showing the part number location"
                           className="w-full max-w-sm mx-auto rounded-xl border shadow-sm object-contain"
                         />
