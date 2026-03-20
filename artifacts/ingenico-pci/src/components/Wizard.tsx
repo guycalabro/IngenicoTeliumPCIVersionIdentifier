@@ -687,7 +687,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
           ) : (
             <>
               <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-green-400 shrink-0" data-testid="status-compliant" />
-              <span className="text-sm font-bold text-green-700 dark:text-green-300">Currently Compliant</span>
+              <span className="text-sm font-bold text-green-700 dark:text-green-300">Upgrade Option</span>
             </>
           )}
         </div>
