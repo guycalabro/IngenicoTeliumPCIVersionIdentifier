@@ -15,6 +15,7 @@ import partNumberLabelImg from "@assets/Part_Number_Highlighted_1774034488702.jp
 import ippStickerImg from "@assets/iPP320_Part_No_Sticker_1774042298872.jpg";
 import isc250StickerImg from "@assets/iSC250_Part_No_Sticker_1774042552283.jpg";
 import ismp4StickerImg from "@assets/iSMP4_Part_No_Sticer_1774042663755.jpg";
+import ipp320FullImg from "@assets/iPP320_Part_No_Full_1774042903157.jpg";
 
 const slideVariants = {
   enter: (direction: number) => ({
@@ -157,10 +158,10 @@ export function Wizard() {
                     }
                   </button>
                   {showLabelHint && (
-                    <div className="border-t px-4 pb-4 pt-3 bg-muted/20">
-                      <p className="text-xs text-muted-foreground mb-3">
+                    <div className="border-t px-4 pb-4 pt-3 bg-muted/20 space-y-3">
+                      <p className="text-xs text-muted-foreground">
                         {device === 'iPP320/iPP350'
-                          ? <>The part number is printed on the <strong>back label</strong> of the device — it appears at the top of the sticker, above the serial number (e.g. <strong>IPP320-31T3494A</strong>).</>
+                          ? <>The part number is on the <strong>Ingenico sticker at the bottom of the back</strong> — outlined in blue below. It appears at the top of that sticker, above the serial number (e.g. <strong>IPP320-31T3494A</strong>).</>
                           : device === 'iSC Touch 250'
                           ? <>The part number is printed on the <strong>back label</strong> of the device — it appears at the top left of the sticker, highlighted in the blue box (e.g. <strong>ISC250-31T2591B</strong>).</>
                           : device === 'iSMP4'
@@ -168,11 +169,33 @@ export function Wizard() {
                           : <>The part number is printed on the <strong>back label</strong> of the device, below the barcode — highlighted in blue below.</>
                         }
                       </p>
-                      <img
-                        src={device === 'iPP320/iPP350' ? ippStickerImg : device === 'iSC Touch 250' ? isc250StickerImg : device === 'iSMP4' ? ismp4StickerImg : partNumberLabelImg}
-                        alt="Back label of an Ingenico device showing the part number location"
-                        className="w-full max-w-sm mx-auto rounded-xl border shadow-sm object-contain"
-                      />
+
+                      {device === 'iPP320/iPP350' ? (
+                        <div className="flex flex-col sm:flex-row gap-3 items-start">
+                          <div className="flex-1 min-w-0">
+                            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 text-center">Back of device</p>
+                            <img
+                              src={ipp320FullImg}
+                              alt="Back of the iPP320 showing the Ingenico sticker location outlined in blue at the bottom"
+                              className="w-full max-w-[180px] mx-auto rounded-xl border shadow-sm object-contain"
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 text-center">Sticker close-up</p>
+                            <img
+                              src={ippStickerImg}
+                              alt="Close-up of the iPP320 part number sticker"
+                              className="w-full max-w-[180px] mx-auto rounded-xl border shadow-sm object-contain"
+                            />
+                          </div>
+                        </div>
+                      ) : (
+                        <img
+                          src={device === 'iSC Touch 250' ? isc250StickerImg : device === 'iSMP4' ? ismp4StickerImg : partNumberLabelImg}
+                          alt="Back label of an Ingenico device showing the part number location"
+                          className="w-full max-w-sm mx-auto rounded-xl border shadow-sm object-contain"
+                        />
+                      )}
                     </div>
                   )}
                 </div>
