@@ -53,7 +53,7 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 ### `artifacts/ingenico-pci` (`@workspace/ingenico-pci`)
 
 Pure-frontend React + Vite app (no backend required). Deployed at preview path `/`.
-Identifies PCI version of Ingenico Tellium payment devices.
+Identifies PCI version of Ingenico Telium payment devices.
 
 **Features:**
 - 2-step wizard: Device selection → Part number entry → Results

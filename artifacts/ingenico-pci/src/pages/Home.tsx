@@ -13,7 +13,7 @@ export default function Home() {
             </div>
             <div>
               <h1 className="font-display font-bold text-lg leading-none">PCI Identifier</h1>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Ingenico Tellium</p>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Ingenico Telium</p>
             </div>
           </div>
           
