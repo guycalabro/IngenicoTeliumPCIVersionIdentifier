@@ -79,7 +79,7 @@ function DeviceImage({ device, selected }: { device: DeviceInfo; selected: boole
       <img
         src={device.imageUrl}
         alt={device.name}
-        className="w-full h-full object-contain max-h-[155px] drop-shadow-sm"
+        className="w-full h-full object-contain max-h-[155px] drop-shadow-sm mix-blend-multiply dark:mix-blend-normal"
         onError={() => setImgError(true)}
         loading="eager"
       />
@@ -121,7 +121,7 @@ export function DeviceCard({ device, selected, onClick }: DeviceCardProps) {
         </div>
       )}
 
-      <div className="flex-1 w-full flex items-center justify-center min-h-[200px] p-4">
+      <div className="flex-1 w-full flex items-center justify-center min-h-[200px] p-4 isolate">
         <div className={cn(
           "flex items-center justify-center w-full h-full max-w-[180px] transition-transform duration-500",
           selected ? "scale-105" : "group-hover:scale-105"
