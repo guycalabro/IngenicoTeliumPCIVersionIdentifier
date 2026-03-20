@@ -421,7 +421,6 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
     }
   });
 
-  const hasRootCertRisk = complianceRecords.some(r => r.app.includes('CIT 1.6') || r.app.includes('CIT 2.0'));
 
   // Group compliance records by non-compliance date
   const groupedByDate = new Map<string, typeof complianceRecords>();
@@ -525,31 +524,6 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
         )}
       </div>
 
-      {/* Root Certificate Alert — shown when CIT 1.6.x or CIT 2.0.x apps apply */}
-      {hasRootCertRisk && (
-        <div className="rounded-2xl border-2 border-orange-300 dark:border-orange-700 bg-orange-50 dark:bg-orange-950/20 overflow-hidden shadow-sm" data-testid="root-cert-alert">
-          <div className="px-5 py-2.5 border-b border-orange-300 dark:border-orange-700 bg-orange-100/60 dark:bg-orange-900/30 flex items-center gap-2">
-            <ShieldAlert className="w-4 h-4 text-orange-600 dark:text-orange-400 shrink-0" />
-            <span className="text-sm font-bold text-orange-700 dark:text-orange-300">Immediate Attention Required — Root Certificate Update</span>
-          </div>
-          <div className="px-5 py-3 space-y-1.5">
-            <p className="text-sm text-orange-900 dark:text-orange-200">
-              Devices running application versions <strong>1.6</strong> and <strong>2.0</strong> require a mandatory software update to address a root certificate change. Devices must remain connected to stable power and network for the full duration of the update.
-            </p>
-            <div className="flex flex-wrap gap-4 pt-1 text-sm">
-              <span className="flex items-center gap-1.5 text-orange-800 dark:text-orange-300 font-medium">
-                <CalendarDays className="w-3.5 h-3.5 shrink-0" />
-                Deployment window: <strong>April 6–10, 2026</strong>
-              </span>
-              <span className="flex items-center gap-1.5 text-red-700 dark:text-red-400 font-medium">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                Inoperable if not updated by: <strong>May 3, 2026</strong>
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* P2PE Compliance Deadlines — grouped by date */}
       <div className="bg-card rounded-2xl border shadow-sm overflow-hidden">
         <div className="px-5 py-3 border-b bg-muted/30">
@@ -574,50 +548,65 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
             const appNames = records.map(r => r.app).join(', ');
             const versions = [...new Set(records.map(r => r.version))];
 
+            const hasCIT16 = records.some(r => r.app.includes('CIT 1.6'));
+
             return (
-              <div
-                key={groupIdx}
-                className="flex items-center justify-between gap-4 px-5 py-3"
-                data-testid={`compliance-record-${groupIdx}`}
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className={cn(
-                    "w-2 h-2 rounded-full shrink-0",
-                    isPast ? "bg-red-500" : isNear ? "bg-amber-500" : dateKey === 'N/A' ? "bg-slate-400" : "bg-green-500"
-                  )} />
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-foreground truncate" data-testid={`text-app-name-${groupIdx}`}>
-                      {appNames}
-                    </p>
-                    <div className="flex gap-1 mt-0.5">
-                      {versions.map(v => (
-                        <span key={v} className="text-[10px] font-bold uppercase text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
-                          {v}
-                        </span>
-                      ))}
+              <div key={groupIdx} data-testid={`compliance-record-${groupIdx}`}>
+                <div className="flex items-center justify-between gap-4 px-5 py-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className={cn(
+                      "w-2 h-2 rounded-full shrink-0",
+                      isPast ? "bg-red-500" : isNear ? "bg-amber-500" : dateKey === 'N/A' ? "bg-slate-400" : "bg-green-500"
+                    )} />
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-foreground truncate" data-testid={`text-app-name-${groupIdx}`}>
+                        {appNames}
+                      </p>
+                      <div className="flex gap-1 mt-0.5">
+                        {versions.map(v => (
+                          <span key={v} className="text-[10px] font-bold uppercase text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
+                            {v}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="flex items-center gap-1.5 shrink-0 text-right">
-                  {dateKey === 'N/A' ? (
-                    <span className="text-sm text-muted-foreground italic">N/A</span>
-                  ) : (
-                    <>
-                      {(isPast || isNear) && (
-                        <AlertCircle className={cn("w-3.5 h-3.5 shrink-0", isPast ? "text-red-500" : "text-amber-500")} />
-                      )}
-                      <span
-                        className={cn(
-                          "text-sm font-semibold",
-                          isPast ? "text-red-600 dark:text-red-400" : isNear ? "text-amber-600 dark:text-amber-400" : "text-foreground"
+                  <div className="flex items-center gap-1.5 shrink-0 text-right">
+                    {dateKey === 'N/A' ? (
+                      <span className="text-sm text-muted-foreground italic">N/A</span>
+                    ) : (
+                      <>
+                        {(isPast || isNear) && (
+                          <AlertCircle className={cn("w-3.5 h-3.5 shrink-0", isPast ? "text-red-500" : "text-amber-500")} />
                         )}
-                        data-testid={`text-noncompliance-date-${groupIdx}`}
-                      >
-                        {dateKey}
-                      </span>
-                    </>
-                  )}
+                        <span
+                          className={cn(
+                            "text-sm font-semibold",
+                            isPast ? "text-red-600 dark:text-red-400" : isNear ? "text-amber-600 dark:text-amber-400" : "text-foreground"
+                          )}
+                          data-testid={`text-noncompliance-date-${groupIdx}`}
+                        >
+                          {dateKey}
+                        </span>
+                      </>
+                    )}
+                  </div>
                 </div>
+                {hasCIT16 && (
+                  <div
+                    className="border-t border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-950/20 px-5 py-2.5 flex items-start gap-2"
+                    data-testid="root-cert-alert"
+                  >
+                    <ShieldAlert className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5" />
+                    <div className="text-xs space-y-0.5">
+                      <p className="font-bold text-orange-700 dark:text-orange-300">Root Certificate Update Required</p>
+                      <p className="text-orange-800 dark:text-orange-200">
+                        Mandatory software update for app version <strong>1.6</strong>. Devices must stay connected to power and network during the update.
+                        Deployment window: <strong>April 6–10, 2026</strong> · Inoperable if not updated by: <strong>May 3, 2026</strong>
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
