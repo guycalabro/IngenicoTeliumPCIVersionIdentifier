@@ -5,7 +5,7 @@ import isc250Img from '@assets/isc250_1773878220112.png';
 import ismp4Img from '@assets/iSMP4_(2)_1774035599486.png';
 import lane3600Img from '@assets/Lane3600_1774036398376.png';
 import lane7000Img from '@assets/Lane7000_1774037978076.png';
-import link2500Img from '@assets/Link_2500LE_1773878220112.jpg';
+import link2500Img from '@assets/Link2500LE_1774039317640.png';
 import desk2600Img from '@assets/Desk2600_1773878220112.jpg';
 
 export type DeviceFamily = 'iPP320/iPP350' | 'iSC Touch 250' | 'iCT220/iCT250' | 'iSMP4';
