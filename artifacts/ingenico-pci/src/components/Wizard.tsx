@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import partNumberLabelImg from "@assets/Part_Number_Highlighted_1774034488702.jpg";
+import ippStickerImg from "@assets/iPP320_Part_No_Sticker_1774042298872.jpg";
 
 const slideVariants = {
   enter: (direction: number) => ({
@@ -156,11 +157,14 @@ export function Wizard() {
                   {showLabelHint && (
                     <div className="border-t px-4 pb-4 pt-3 bg-muted/20">
                       <p className="text-xs text-muted-foreground mb-3">
-                        The part number is printed on the <strong>back label</strong> of the device, below the barcode — highlighted in blue below.
+                        {device === 'iPP320/iPP350'
+                          ? <>The part number is printed on the <strong>back label</strong> of the device — it appears at the top of the sticker, above the serial number (e.g. <strong>IPP320-31T3494A</strong>).</>
+                          : <>The part number is printed on the <strong>back label</strong> of the device, below the barcode — highlighted in blue below.</>
+                        }
                       </p>
                       <img
-                        src={partNumberLabelImg}
-                        alt="Back label of an Ingenico device with the part number highlighted in a blue box"
+                        src={device === 'iPP320/iPP350' ? ippStickerImg : partNumberLabelImg}
+                        alt="Back label of an Ingenico device showing the part number location"
                         className="w-full max-w-sm mx-auto rounded-xl border shadow-sm object-contain"
                       />
                     </div>
