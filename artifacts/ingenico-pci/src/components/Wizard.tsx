@@ -487,7 +487,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
             {partInfo.versions.map(v => (
               <div
                 key={v}
-                className="bg-blue-500/20 border border-blue-400 text-white px-3 py-1.5 rounded-xl text-center"
+                className="bg-teal-500/25 border border-teal-400 text-white px-3 py-1.5 rounded-xl text-center"
                 data-testid={`badge-pci-version-${v}`}
               >
                 <span className="block text-[9px] uppercase font-bold tracking-widest opacity-70">PCI</span>

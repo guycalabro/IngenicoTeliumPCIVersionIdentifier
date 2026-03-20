@@ -4,20 +4,20 @@ import { ShieldCheck } from "lucide-react";
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-background selection:bg-primary/20">
-      {/* Navbar */}
-      <header className="border-b bg-card/50 backdrop-blur-md sticky top-0 z-50">
+      {/* Navbar — CardConnect navy brand bar */}
+      <header className="bg-primary text-primary-foreground sticky top-0 z-50 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="bg-primary p-2 rounded-xl text-primary-foreground shadow-sm">
+            <div className="bg-white/15 p-2 rounded-lg text-white shadow-sm">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="font-display font-bold text-lg leading-none">PCI Identifier</h1>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Ingenico Telium</p>
+              <h1 className="font-display font-bold text-lg leading-none text-white">PCI Identifier</h1>
+              <p className="text-[10px] text-white/60 uppercase tracking-widest font-bold">Ingenico Telium</p>
             </div>
           </div>
           
-          <div className="text-sm font-medium text-muted-foreground hidden sm:block">
+          <div className="text-sm font-medium text-white/70 hidden sm:block">
             Compliance Lookup Tool
           </div>
         </div>
