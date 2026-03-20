@@ -319,6 +319,24 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
               <span className="text-xl font-black leading-none">?</span>
             </div>
           </div>
+          {/* Device Lifecycle Milestones — same for all models */}
+          <div className="mt-3 pt-3 border-t border-slate-700/60" data-testid="lifecycle-milestones">
+            <p className="text-slate-500 text-[10px] font-semibold uppercase tracking-widest mb-2 flex items-center gap-1.5">
+              <CalendarDays className="w-3 h-3" /> Device Lifecycle
+            </p>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs">
+              <div className="flex items-center gap-1.5">
+                <div className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
+                <span className="text-slate-400">No further bug fixes</span>
+              </div>
+              <span className="text-slate-300 font-semibold">Dec 31, 2027</span>
+              <div className="flex items-center gap-1.5">
+                <div className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
+                <span className="text-slate-400">Hardware inoperable</span>
+              </div>
+              <span className="text-red-400 font-semibold">Oct 7, 2029</span>
+            </div>
+          </div>
         </div>
 
         {/* Unknown warning */}
@@ -337,30 +355,6 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
             <p className="text-sm text-red-700 dark:text-red-400 font-semibold">
               Action: Begin upgrade planning immediately.
             </p>
-          </div>
-        </div>
-
-        {/* Device Lifecycle Milestones */}
-        <div className="bg-card rounded-2xl border shadow-sm overflow-hidden">
-          <div className="px-5 py-3 border-b bg-muted/30 flex items-center gap-2">
-            <CalendarDays className="w-4 h-4 text-muted-foreground" />
-            <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Device Lifecycle Milestones</h3>
-          </div>
-          <div className="divide-y">
-            <div className="flex items-center justify-between gap-4 px-5 py-3">
-              <div className="flex items-center gap-3">
-                <div className="w-2 h-2 rounded-full bg-slate-400 shrink-0" />
-                <p className="text-sm text-foreground">No additional bug fixes can be deployed</p>
-              </div>
-              <span className="text-sm font-semibold text-slate-600 dark:text-slate-400 shrink-0">Dec 31, 2027</span>
-            </div>
-            <div className="flex items-center justify-between gap-4 px-5 py-3">
-              <div className="flex items-center gap-3">
-                <div className="w-2 h-2 rounded-full bg-red-400 shrink-0" />
-                <p className="text-sm text-foreground">Hardware becomes inoperable</p>
-              </div>
-              <span className="text-sm font-semibold text-red-600 dark:text-red-400 shrink-0">Oct 7, 2029</span>
-            </div>
           </div>
         </div>
 
@@ -475,6 +469,24 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
                 <span className="text-xl font-black leading-none">{v.toUpperCase()}</span>
               </div>
             ))}
+          </div>
+        </div>
+        {/* Device Lifecycle Milestones — same for all models */}
+        <div className="mt-3 pt-3 border-t border-slate-700/60" data-testid="lifecycle-milestones">
+          <p className="text-slate-500 text-[10px] font-semibold uppercase tracking-widest mb-2 flex items-center gap-1.5">
+            <CalendarDays className="w-3 h-3" /> Device Lifecycle
+          </p>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs">
+            <div className="flex items-center gap-1.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
+              <span className="text-slate-400">No further bug fixes</span>
+            </div>
+            <span className="text-slate-300 font-semibold">Dec 31, 2027</span>
+            <div className="flex items-center gap-1.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
+              <span className="text-slate-400">Hardware inoperable</span>
+            </div>
+            <span className="text-red-400 font-semibold">Oct 7, 2029</span>
           </div>
         </div>
       </div>
@@ -644,30 +656,6 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
             </div>
           </div>
         )}
-      </div>
-
-      {/* Device Lifecycle Milestones — static for all v3/v4 devices */}
-      <div className="bg-card rounded-2xl border shadow-sm overflow-hidden" data-testid="lifecycle-milestones">
-        <div className="px-5 py-3 border-b bg-muted/30 flex items-center gap-2">
-          <CalendarDays className="w-4 h-4 text-muted-foreground" />
-          <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Device Lifecycle Milestones</h3>
-        </div>
-        <div className="divide-y">
-          <div className="flex items-center justify-between gap-4 px-5 py-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-2 h-2 rounded-full bg-slate-400 shrink-0" />
-              <p className="text-sm text-foreground">No additional bug fixes can be deployed</p>
-            </div>
-            <span className="text-sm font-semibold text-slate-600 dark:text-slate-400 shrink-0">Dec 31, 2027</span>
-          </div>
-          <div className="flex items-center justify-between gap-4 px-5 py-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-2 h-2 rounded-full bg-red-400 shrink-0" />
-              <p className="text-sm text-foreground">Hardware becomes inoperable</p>
-            </div>
-            <span className="text-sm font-semibold text-red-600 dark:text-red-400 shrink-0">Oct 7, 2029</span>
-          </div>
-        </div>
       </div>
 
       {/* Recommended Upgrade Path — visual + status + CTA */}
