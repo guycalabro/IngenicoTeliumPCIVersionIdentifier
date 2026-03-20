@@ -18,6 +18,7 @@ import ismp4StickerImg from "@assets/iSMP4_Part_No_Sticer_1774042663755.jpg";
 import ipp320FullImg from "@assets/iPP320_Part_No_Full_1774042903157.jpg";
 import isc250FullImg from "@assets/iSC250_Part_No_Full_1774043158544.jpg";
 import ismp4FullImg from "@assets/iSMP4_Part_No_Full_1774043301835.jpg";
+import ictFullImg from "@assets/iCT_Part_no_Full_1774043441487.jpg";
 
 const slideVariants = {
   enter: (direction: number) => ({
@@ -173,36 +174,40 @@ export function Wizard() {
                           ? <>The part number is printed on the <strong>back label</strong> of the device — it appears at the top left of the sticker, highlighted in the blue box (e.g. <strong>ISC250-31T2591B</strong>).</>
                           : device === 'iSMP4'
                           ? <>The part number is printed on the <strong>label on the back</strong> of the device — it appears in large text between the two barcodes, highlighted in the blue box (e.g. <strong>IMP627 11P3554C</strong>).</>
+                          : device === 'iCT220/iCT250'
+                          ? <>The part number is on the <strong>Ingenico sticker at the bottom of the back</strong> — outlined in blue below. It appears as the first line on the sticker, above the serial number (e.g. <strong>ICT250-11T2197A</strong>).</>
                           : <>The part number is printed on the <strong>back label</strong> of the device, below the barcode — highlighted in blue below.</>
                         }
                       </p>
 
-                      {(device === 'iPP320/iPP350' || device === 'iSC Touch 250' || device === 'iSMP4') ? (
-                        <div className="flex flex-col sm:flex-row gap-3 items-start">
-                          <div className="flex-1 min-w-0">
-                            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 text-center">Back of device</p>
-                            <img
-                              src={device === 'iPP320/iPP350' ? ipp320FullImg : device === 'iSC Touch 250' ? isc250FullImg : ismp4FullImg}
-                              alt={`Back of the ${device} showing the label location outlined in blue`}
-                              className="w-full max-w-[180px] mx-auto rounded-xl border shadow-sm object-contain"
-                            />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 text-center">Label close-up</p>
-                            <img
-                              src={device === 'iPP320/iPP350' ? ippStickerImg : device === 'iSC Touch 250' ? isc250StickerImg : ismp4StickerImg}
-                              alt={`Close-up of the ${device} part number label`}
-                              className="w-full max-w-[180px] mx-auto rounded-xl border shadow-sm object-contain"
-                            />
-                          </div>
+                      <div className="flex flex-col sm:flex-row gap-3 items-start">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 text-center">Back of device</p>
+                          <img
+                            src={
+                              device === 'iPP320/iPP350' ? ipp320FullImg :
+                              device === 'iSC Touch 250' ? isc250FullImg :
+                              device === 'iSMP4' ? ismp4FullImg :
+                              ictFullImg
+                            }
+                            alt={`Back of the ${device} showing the label location outlined in blue`}
+                            className="w-full max-w-[180px] mx-auto rounded-xl border shadow-sm object-contain"
+                          />
                         </div>
-                      ) : (
-                        <img
-                          src={partNumberLabelImg}
-                          alt="Back label of an Ingenico device showing the part number location"
-                          className="w-full max-w-sm mx-auto rounded-xl border shadow-sm object-contain"
-                        />
-                      )}
+                        <div className="flex-1 min-w-0">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 text-center">Label close-up</p>
+                          <img
+                            src={
+                              device === 'iPP320/iPP350' ? ippStickerImg :
+                              device === 'iSC Touch 250' ? isc250StickerImg :
+                              device === 'iSMP4' ? ismp4StickerImg :
+                              partNumberLabelImg
+                            }
+                            alt={`Close-up of the ${device} part number label`}
+                            className="w-full max-w-[180px] mx-auto rounded-xl border shadow-sm object-contain"
+                          />
+                        </div>
+                      </div>
                     </div>
                   )}
                 </div>
