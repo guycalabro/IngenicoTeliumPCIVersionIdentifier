@@ -79,7 +79,7 @@ function DeviceImage({ device, selected }: { device: DeviceInfo; selected: boole
       <img
         src={device.imageUrl}
         alt={device.name}
-        className="w-full h-full object-contain max-h-[155px] mix-blend-multiply dark:mix-blend-screen"
+        className="w-full h-full object-contain max-h-[155px] drop-shadow-sm"
         onError={() => setImgError(true)}
         loading="eager"
       />
