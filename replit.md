@@ -56,20 +56,22 @@ Pure-frontend React + Vite app (no backend required). Deployed at preview path `
 Identifies PCI version of Ingenico Tellium payment devices.
 
 **Features:**
-- 3-step wizard: Device selection → Processor selection → Part number entry → Results
-- Device cards with SVG device illustrations for iPP320/iPP350, iSC Touch 250, iCT220/iCT250, iSMP4
+- 2-step wizard: Device selection → Part number entry → Results
+- Device cards with local images for iPP320/iPP350, iSC Touch 250, iCT220/iCT250, iSMP4
 - Part number autocomplete/search filtered by selected device
-- Results display: PCI version (v3/v4), P2PE application, last valid date, non-compliance date, recommended device
+- Results display: PCI version (v3/v4), compliance deadlines, lifecycle milestones, recommended device
 - Date-aware urgency indicators: red for expired, amber for within 180 days, green for compliant
+- Root certificate alert for devices running CIT 1.6.x or CIT 2.0.x apps
+- Interactive checkboxes on Results: Desktop/Web Tokenizer, 3rd Party Processor
 - All data statically embedded from CSV in `src/data/pciData.ts`
 
 **Dependencies:** clsx, date-fns, framer-motion, tailwind-merge (+ standard shadcn/tailwind stack)
 
 **Key files:**
 - `src/data/pciData.ts` — all compliance data, part numbers, device info
-- `src/components/Wizard.tsx` — main wizard logic + results view
-- `src/components/DeviceCard.tsx` — device card with SVG illustration
-- `src/components/ProcessorCard.tsx` — processor selection card
+- `src/components/Wizard.tsx` — main wizard logic + results view (processor step removed; processor checkbox on results page)
+- `src/components/DeviceCard.tsx` — device card with local asset images
+- `src/components/ProcessorCard.tsx` — retained but no longer used in wizard flow
 - `src/pages/Home.tsx` — page wrapper with header/footer
 
 ## Packages

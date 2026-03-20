@@ -4,11 +4,10 @@ import { Search, ChevronRight, AlertCircle, ArrowLeft, RotateCcw, CheckCircle2, 
 import { isBefore } from "date-fns";
 import { cn } from "@/lib/utils";
 
-import { DEVICES, PROCESSORS, PART_NUMBERS, RECOMMENDED_DEVICES, getComplianceData, getRecommendedDevice } from "@/data/pciData";
-import type { DeviceFamily, Processor } from "@/data/pciData";
+import { DEVICES, PART_NUMBERS, RECOMMENDED_DEVICES, getComplianceData, getRecommendedDevice } from "@/data/pciData";
+import type { DeviceFamily } from "@/data/pciData";
 
 import { DeviceCard } from "./DeviceCard";
-import { ProcessorCard } from "./ProcessorCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -35,7 +34,6 @@ export function Wizard() {
   const [direction, setDirection] = useState(1);
 
   const [device, setDevice] = useState<DeviceFamily | null>(null);
-  const [processor, setProcessor] = useState<Processor | null>(null);
   const [partNumber, setPartNumber] = useState<string | null>(null);
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -48,7 +46,6 @@ export function Wizard() {
   const handleStartOver = () => {
     setDirection(-1);
     setDevice(null);
-    setProcessor(null);
     setPartNumber(null);
     setSearchQuery("");
     setStep(1);
@@ -66,7 +63,7 @@ export function Wizard() {
       <div className="mb-8">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            {step > 1 && step < 4 && (
+            {step > 1 && step < 3 && (
               <Button
                 variant="ghost"
                 size="icon"
@@ -79,17 +76,16 @@ export function Wizard() {
             )}
             <div>
               <h2 className="text-sm font-bold tracking-wider text-primary uppercase">
-                {step === 4 ? "Results" : `Step ${step} of 3`}
+                {step === 3 ? "Results" : `Step ${step} of 2`}
               </h2>
               <h1 className="text-2xl md:text-3xl font-bold text-foreground mt-1">
                 {step === 1 && "Select Device Model"}
-                {step === 2 && "Select Processor"}
-                {step === 3 && "Enter Part Number"}
-                {step === 4 && "Compliance Status"}
+                {step === 2 && "Enter Part Number"}
+                {step === 3 && "Compliance Status"}
               </h1>
             </div>
           </div>
-          {step === 4 && (
+          {step === 3 && (
             <Button variant="outline" onClick={handleStartOver} className="hover-elevate" data-testid="button-start-over">
               <RotateCcw className="w-4 h-4 mr-2" /> Start Over
             </Button>
@@ -97,11 +93,11 @@ export function Wizard() {
         </div>
 
         {/* Progress Bar */}
-        {step < 4 && (
+        {step < 3 && (
           <div className="w-full h-2 bg-secondary rounded-full overflow-hidden">
             <div
               className="h-full bg-primary transition-all duration-500 ease-out rounded-full"
-              style={{ width: `${(step / 3) * 100}%` }}
+              style={{ width: `${(step / 2) * 100}%` }}
             />
           </div>
         )}
@@ -137,26 +133,6 @@ export function Wizard() {
             )}
 
             {step === 2 && (
-              <div className="max-w-2xl mx-auto space-y-4" data-testid="step-processor-selection">
-                <p className="text-sm text-muted-foreground text-center pb-2">
-                  Select your processor for reference. Compliance dates apply to all processors.
-                </p>
-                {PROCESSORS.map((p) => (
-                  <ProcessorCard
-                    key={p.id}
-                    id={p.id}
-                    name={p.name}
-                    selected={processor === p.id}
-                    onClick={() => {
-                      setProcessor(p.id);
-                      setTimeout(() => navigateTo(3), 300);
-                    }}
-                  />
-                ))}
-              </div>
-            )}
-
-            {step === 3 && (
               <div className="max-w-2xl mx-auto bg-card rounded-2xl shadow-xl border overflow-hidden flex flex-col h-[500px]" data-testid="step-part-number">
                 <div className="p-4 border-b bg-muted/30">
                   <div className="relative">
@@ -188,7 +164,7 @@ export function Wizard() {
                           key={p.part}
                           onClick={() => {
                             setPartNumber(p.part);
-                            navigateTo(4);
+                            navigateTo(3);
                           }}
                           data-testid={`part-number-${p.part}`}
                           className={cn(
@@ -213,11 +189,10 @@ export function Wizard() {
               </div>
             )}
 
-            {step === 4 && partNumber && device && processor && (
+            {step === 3 && partNumber && device && (
               <ResultsView
                 partNumber={partNumber}
                 device={device}
-                processor={processor}
               />
             )}
           </motion.div>
@@ -256,8 +231,9 @@ function RecommendedDeviceImage({ imageUrl, name }: { imageUrl: string; name: st
   );
 }
 
-function ResultsView({ partNumber, device, processor }: { partNumber: string; device: DeviceFamily; processor: Processor }) {
+function ResultsView({ partNumber, device }: { partNumber: string; device: DeviceFamily }) {
   const [isTokenizer, setIsTokenizer] = useState(false);
+  const [isThirdParty, setIsThirdParty] = useState(false);
 
   const complianceRecords = getComplianceData(partNumber);
   const partInfo = PART_NUMBERS.find(p => p.part === partNumber);
@@ -295,7 +271,6 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
   });
 
   const hasRootCertRisk = complianceRecords.some(r => r.app.includes('CIT 1.6') || r.app.includes('CIT 2.0'));
-  const isThirdParty = processor === '3rd Party';
 
   // Group compliance records by non-compliance date
   const groupedByDate = new Map<string, typeof complianceRecords>();
@@ -330,10 +305,6 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
                 <span className="text-slate-400">Part</span>{' '}
                 <strong data-testid="text-part-number">{partNumber}</strong>
               </span>
-              <span className="bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700 text-slate-200">
-                <span className="text-slate-400">Processor</span>{' '}
-                <strong data-testid="text-processor">{PROCESSORS.find(p => p.id === processor)?.name}</strong>
-              </span>
             </div>
           </div>
           <div className="flex gap-2 shrink-0">
@@ -351,7 +322,7 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
         </div>
       </div>
 
-      {/* Section 1b: Desktop / Web Tokenizer toggle */}
+      {/* Desktop / Web Tokenizer toggle */}
       <div className="bg-card rounded-2xl border shadow-sm overflow-hidden" data-testid="tokenizer-section">
         <label className="flex items-center gap-3 px-5 py-3.5 cursor-pointer select-none">
           <input
@@ -410,7 +381,7 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
         </div>
       )}
 
-      {/* Section 2: P2PE Compliance Deadlines — grouped by date */}
+      {/* P2PE Compliance Deadlines — grouped by date */}
       <div className="bg-card rounded-2xl border shadow-sm overflow-hidden">
         <div className="px-5 py-3 border-b bg-muted/30">
           <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">P2PE Compliance Deadlines</h3>
@@ -484,7 +455,41 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
         </div>
       </div>
 
-      {/* Section 3: Device Lifecycle Milestones — static for all v3/v4 devices */}
+      {/* 3rd Party Processor checkbox — below P2PE Deadlines */}
+      <div className="bg-card rounded-2xl border shadow-sm overflow-hidden" data-testid="processor-section">
+        <label className="flex items-center gap-3 px-5 py-3.5 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={isThirdParty}
+            onChange={e => setIsThirdParty(e.target.checked)}
+            className="w-4 h-4 rounded accent-primary cursor-pointer"
+            data-testid="checkbox-third-party"
+          />
+          <Ban className="w-4 h-4 text-muted-foreground shrink-0" />
+          <span className="text-sm font-medium text-foreground">
+            3rd Party Processor (Vantiv, TSYS, North/North, etc...)
+          </span>
+        </label>
+
+        {isThirdParty && (
+          <div className="border-t border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20 px-5 py-3.5" data-testid="third-party-processor-alert">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-amber-800 dark:text-amber-300">Third-Party Processor — Action Required</p>
+                <p className="text-sm text-amber-900 dark:text-amber-200">
+                  Ingenico Tetra devices are certified only for <strong>RPCT/North</strong> and <strong>RPCT/South</strong>. Configurations such as North/North, TSYS, and Vantiv are not supported.
+                </p>
+                <p className="text-sm text-amber-900 dark:text-amber-200">
+                  <strong>Action:</strong> Merchant must be repapered to an RPCT/North or RPCT/South and purchase a new Ingenico Tetra terminal.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Device Lifecycle Milestones — static for all v3/v4 devices */}
       <div className="bg-card rounded-2xl border shadow-sm overflow-hidden" data-testid="lifecycle-milestones">
         <div className="px-5 py-3 border-b bg-muted/30 flex items-center gap-2">
           <CalendarDays className="w-4 h-4 text-muted-foreground" />
@@ -508,7 +513,7 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
         </div>
       </div>
 
-      {/* Section 4: Recommended Upgrade Path — visual + status + CTA */}
+      {/* Recommended Upgrade Path — visual + status + CTA */}
       <div className={cn(
         "rounded-2xl border-2 overflow-hidden shadow-sm",
         hasExpired
@@ -579,24 +584,6 @@ function ResultsView({ partNumber, device, processor }: { partNumber: string; de
           </button>
         </div>
       </div>
-
-      {/* Section 5: Third-party processor callout — shown when processor is 3rd Party */}
-      {isThirdParty && (
-        <div className="rounded-2xl border-2 border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/20 overflow-hidden shadow-sm" data-testid="third-party-processor-alert">
-          <div className="px-5 py-2.5 border-b border-amber-200 dark:border-amber-700 bg-amber-100/60 dark:bg-amber-900/30 flex items-center gap-2">
-            <Ban className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-            <span className="text-sm font-bold text-amber-700 dark:text-amber-300">Third-Party Processor — Action Required</span>
-          </div>
-          <div className="px-5 py-3 space-y-1.5">
-            <p className="text-sm text-amber-900 dark:text-amber-200">
-              Ingenico Tetra devices are certified only for <strong>RPCT/North</strong> and <strong>RPCT/South</strong>. Configurations such as North/North, TSYS, and Vantiv are not supported.
-            </p>
-            <p className="text-sm text-amber-900 dark:text-amber-200">
-              <strong>Action:</strong> Merchant must be repapered to an RPCT/North or RPCT/South and purchase a new Ingenico Tetra terminal.
-            </p>
-          </div>
-        </div>
-      )}
 
     </div>
   );
