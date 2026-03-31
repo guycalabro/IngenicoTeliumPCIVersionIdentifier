@@ -134,7 +134,7 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
     deviceMatch: ['iCT220/iCT250'],
     version: 'v3',
     devicesRaw: 'Ingenico, ICT220, ICT250 (4-20196)',
-    app: 'CRT 2.3.x (CardPointe Retail)',
+    app: 'CardPointe Retail Terminal',
     lastValidDate: 'N/A',
     nonComplianceDate: 'April 30 2026'
   },
