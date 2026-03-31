@@ -119,29 +119,13 @@ export interface ComplianceRecord {
 }
 
 export const COMPLIANCE_DATA: ComplianceRecord[] = [
-  // v3 Rules
+  // v3 — all device families: April 30, 2026
   {
     deviceMatch: ['iPP320/iPP350'],
     version: 'v3',
     devicesRaw: 'Ingenico, iPP310, iPP320, iPP350 (4-20184)',
     app: 'CIT 1.6.x (CardPointe Integrated)',
-    lastValidDate: 'May 17 2027 + 180 days',
-    nonComplianceDate: 'April 30 2026'
-  },
-  {
-    deviceMatch: ['iPP320/iPP350'],
-    version: 'v3',
-    devicesRaw: 'Ingenico, iPP310, iPP320, iPP350 (4-20184)',
-    app: 'PANpad 5.2.x',
-    lastValidDate: 'September 6 2026 + 180 days',
-    nonComplianceDate: 'April 30 2026'
-  },
-  {
-    deviceMatch: ['iPP320/iPP350'],
-    version: 'v3',
-    devicesRaw: 'Ingenico, iPP310, iPP320, iPP350 (4-20184)',
-    app: 'PANpad 5.3.x',
-    lastValidDate: 'August 5 2028 + 180 days',
+    lastValidDate: 'N/A',
     nonComplianceDate: 'April 30 2026'
   },
   {
@@ -149,65 +133,17 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
     version: 'v3',
     devicesRaw: 'Ingenico, ICT220, ICT250 (4-20196)',
     app: 'CRT 2.3.x (CardPointe Retail)',
-    lastValidDate: 'May 10 2027 + 180 days',
+    lastValidDate: 'N/A',
     nonComplianceDate: 'April 30 2026'
   },
 
-  // v4 Rules
-  {
-    deviceMatch: ['iPP320/iPP350'],
-    version: 'v4',
-    devicesRaw: 'Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)',
-    app: 'PANpad 5.2.x',
-    lastValidDate: 'September 6 2026 + 180 days',
-    nonComplianceDate: 'March 5 2027'
-  },
-  {
-    deviceMatch: ['iSC Touch 250'],
-    version: 'v4',
-    devicesRaw: 'Ingenico, iSC Touch 250 (4-30132)',
-    app: 'PANpad 5.2.x',
-    lastValidDate: 'September 6 2026 + 180 days',
-    nonComplianceDate: 'March 5 2027'
-  },
-  {
-    deviceMatch: ['iPP320/iPP350'],
-    version: 'v4',
-    devicesRaw: 'Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)',
-    app: 'PANpad 5.3.x',
-    lastValidDate: 'Aug 5 2028 + 180 days',
-    nonComplianceDate: 'February 1 2029'
-  },
-  {
-    deviceMatch: ['iSC Touch 250'],
-    version: 'v4',
-    devicesRaw: 'Ingenico, iSC Touch 250 (4-30132)',
-    app: 'PANpad 5.3.x',
-    lastValidDate: 'Aug 5 2028 + 180 days',
-    nonComplianceDate: 'February 1 2029'
-  },
-  {
-    deviceMatch: ['iPP320/iPP350'],
-    version: 'v4',
-    devicesRaw: 'Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)',
-    app: 'CRT 3.1.x (CardPointe Retail)',
-    lastValidDate: 'N/A - see CRT 4.0.x',
-    nonComplianceDate: null
-  },
-  {
-    deviceMatch: ['iPP320/iPP350'],
-    version: 'v4',
-    devicesRaw: 'Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)',
-    app: 'CRT 4.0.x (CardPointe Retail)',
-    lastValidDate: '16 Jun 2028 + 180 days',
-    nonComplianceDate: 'December 13 2028'
-  },
+  // v4 — all device families: November 13, 2027
   {
     deviceMatch: ['iPP320/iPP350'],
     version: 'v4',
     devicesRaw: 'Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)',
     app: 'CIT 1.6.x',
-    lastValidDate: 'May 17 2027 + 180 days',
+    lastValidDate: 'N/A',
     nonComplianceDate: 'November 13 2027'
   },
   {
@@ -215,7 +151,7 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
     version: 'v4',
     devicesRaw: 'Ingenico, iSC Touch 250 (4-30132)',
     app: 'CIT 1.6.x',
-    lastValidDate: 'May 17 2027 + 180 days',
+    lastValidDate: 'N/A',
     nonComplianceDate: 'November 13 2027'
   },
   {
@@ -223,32 +159,8 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
     version: 'v4',
     devicesRaw: 'Ingenico, iSMP4 (4-30220)',
     app: 'CIT 1.6.x',
-    lastValidDate: 'May 17 2027 + 180 days',
+    lastValidDate: 'N/A',
     nonComplianceDate: 'November 13 2027'
-  },
-  {
-    deviceMatch: ['iPP320/iPP350'],
-    version: 'v4',
-    devicesRaw: 'Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)',
-    app: 'CIT 2.0.x',
-    lastValidDate: 'Apr 19 2026 + 180 days',
-    nonComplianceDate: 'October 16 2026'
-  },
-  {
-    deviceMatch: ['iSC Touch 250'],
-    version: 'v4',
-    devicesRaw: 'Ingenico, iSC Touch 250 (4-30132)',
-    app: 'CIT 2.0.x',
-    lastValidDate: 'Apr 19 2026 + 180 days',
-    nonComplianceDate: 'October 16 2026'
-  },
-  {
-    deviceMatch: ['iSMP4'],
-    version: 'v4',
-    devicesRaw: 'Ingenico, iSMP4 (4-30220)',
-    app: 'CIT 2.0.x',
-    lastValidDate: 'Apr 19 2026 + 180 days',
-    nonComplianceDate: 'October 16 2026'
   }
 ];
 
