@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ChevronRight, AlertCircle, ArrowLeft, RotateCcw, CheckCircle2, Phone, ShieldAlert, Monitor, CalendarDays, Ban, HelpCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { Search, ChevronRight, AlertCircle, ArrowLeft, RotateCcw, CheckCircle2, ShieldAlert, Monitor, CalendarDays, Ban, HelpCircle, ChevronDown, ChevronUp } from "lucide-react";
 import { isBefore } from "date-fns";
 import { cn } from "@/lib/utils";
 
@@ -420,26 +420,17 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
             <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
             <span className="text-sm font-bold text-red-700 dark:text-red-300">Action Required — Begin Upgrades Immediately</span>
           </div>
-          <div className="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="flex items-center gap-4">
-              {unknownRecommendedInfo && (
-                <div className="bg-white dark:bg-slate-800 rounded-xl p-2 border border-border/50 shadow-sm shrink-0">
-                  <RecommendedDeviceImage imageUrl={unknownRecommendedInfo.imageUrl} name={unknownRecommendedInfo.name} />
-                </div>
-              )}
-              <div>
-                <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider mb-0.5">Recommended Upgrade</p>
-                <p className="text-lg font-bold text-foreground leading-tight">{unknownRecommendedInfo?.name ?? unknownRecommended}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">Ingenico TETRA Series</p>
+          <div className="px-5 py-4 flex items-center gap-4">
+            {unknownRecommendedInfo && (
+              <div className="bg-white dark:bg-slate-800 rounded-xl p-2 border border-border/50 shadow-sm shrink-0">
+                <RecommendedDeviceImage imageUrl={unknownRecommendedInfo.imageUrl} name={unknownRecommendedInfo.name} />
               </div>
+            )}
+            <div>
+              <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider mb-0.5">Recommended Upgrade</p>
+              <p className="text-lg font-bold text-foreground leading-tight">{unknownRecommendedInfo?.name ?? unknownRecommended}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">Ingenico TETRA Series</p>
             </div>
-            <button
-              className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm bg-red-600 hover:bg-red-700 text-white transition-all"
-              data-testid="button-contact-rep-unknown"
-            >
-              <Phone className="w-4 h-4" />
-              Contact Your Rep
-            </button>
           </div>
         </div>
 
@@ -755,36 +746,22 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
           )}
         </div>
 
-        <div className="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="flex items-center gap-4">
-            {recommendedInfo && (
-              <div className="bg-white dark:bg-slate-800 rounded-xl p-2 border border-border/50 shadow-sm shrink-0">
-                <RecommendedDeviceImage
-                  imageUrl={recommendedInfo.imageUrl}
-                  name={recommendedInfo.name}
-                />
-              </div>
-            )}
-            <div>
-              <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider mb-0.5">Recommended Upgrade</p>
-              <p className="text-lg font-bold text-foreground leading-tight" data-testid="text-recommended-device">
-                {recommendedInfo?.name ?? recommended}
-              </p>
-              <p className="text-xs text-muted-foreground mt-0.5">Ingenico TETRA Series</p>
+        <div className="px-5 py-4 flex items-center gap-4">
+          {recommendedInfo && (
+            <div className="bg-white dark:bg-slate-800 rounded-xl p-2 border border-border/50 shadow-sm shrink-0">
+              <RecommendedDeviceImage
+                imageUrl={recommendedInfo.imageUrl}
+                name={recommendedInfo.name}
+              />
             </div>
+          )}
+          <div>
+            <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider mb-0.5">Recommended Upgrade</p>
+            <p className="text-lg font-bold text-foreground leading-tight" data-testid="text-recommended-device">
+              {recommendedInfo?.name ?? recommended}
+            </p>
+            <p className="text-xs text-muted-foreground mt-0.5">Ingenico TETRA Series</p>
           </div>
-          <button
-            className={cn(
-              "w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all",
-              hasExpired
-                ? "bg-red-600 hover:bg-red-700 text-white"
-                : "bg-primary hover:bg-primary/90 text-primary-foreground"
-            )}
-            data-testid="button-contact-rep"
-          >
-            <Phone className="w-4 h-4" />
-            Contact Your Rep
-          </button>
         </div>
       </div>
 
