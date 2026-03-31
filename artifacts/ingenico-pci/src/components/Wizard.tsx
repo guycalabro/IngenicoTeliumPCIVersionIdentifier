@@ -576,7 +576,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
             const appNames = records.map(r => r.app).join(', ');
             const versions = [...new Set(records.map(r => r.version))];
 
-            const hasCIT16 = records.some(r => r.app.includes('CIT 1.6'));
+            const hasCIT16 = records.some(r => r.showRootCertNote);
 
             return (
               <div key={groupIdx} data-testid={`compliance-record-${groupIdx}`}>
@@ -629,7 +629,7 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
                     <div className="text-xs space-y-0.5">
                       <p className="font-bold text-slate-700 dark:text-slate-200">Root Certificate Update Required</p>
                       <p className="text-slate-600 dark:text-slate-300">
-                        Mandatory software update for app version <strong>1.6</strong>. Devices must stay connected to power and network during the update.
+                        Mandatory software update for app version <strong>CIT 1.6.x</strong>. Devices must stay connected to power and network during the update.
                         Deployment window: <strong>April 6–10, 2026</strong> · Inoperable if not updated by: <strong>May 3, 2026</strong>
                       </p>
                     </div>

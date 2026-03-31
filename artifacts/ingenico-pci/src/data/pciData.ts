@@ -116,6 +116,7 @@ export interface ComplianceRecord {
   app: string;
   lastValidDate: string;
   nonComplianceDate: string | null;
+  showRootCertNote?: boolean;
 }
 
 export const COMPLIANCE_DATA: ComplianceRecord[] = [
@@ -124,9 +125,10 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
     deviceMatch: ['iPP320/iPP350'],
     version: 'v3',
     devicesRaw: 'Ingenico, iPP310, iPP320, iPP350 (4-20184)',
-    app: 'CIT 1.6.x (CardPointe Integrated)',
+    app: 'CardPointe Integrated Terminal',
     lastValidDate: 'N/A',
-    nonComplianceDate: 'April 30 2026'
+    nonComplianceDate: 'April 30 2026',
+    showRootCertNote: true
   },
   {
     deviceMatch: ['iCT220/iCT250'],
@@ -144,7 +146,8 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
     devicesRaw: 'Ingenico, iPP320, iPP350, iPP310, iPP315 (4-30176)',
     app: 'CIT 1.6.x',
     lastValidDate: 'N/A',
-    nonComplianceDate: 'November 13 2027'
+    nonComplianceDate: 'November 13 2027',
+    showRootCertNote: true
   },
   {
     deviceMatch: ['iSC Touch 250'],
@@ -152,7 +155,8 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
     devicesRaw: 'Ingenico, iSC Touch 250 (4-30132)',
     app: 'CIT 1.6.x',
     lastValidDate: 'N/A',
-    nonComplianceDate: 'November 13 2027'
+    nonComplianceDate: 'November 13 2027',
+    showRootCertNote: true
   },
   {
     deviceMatch: ['iSMP4'],
@@ -160,7 +164,8 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
     devicesRaw: 'Ingenico, iSMP4 (4-30220)',
     app: 'CIT 1.6.x',
     lastValidDate: 'N/A',
-    nonComplianceDate: 'November 13 2027'
+    nonComplianceDate: 'November 13 2027',
+    showRootCertNote: true
   }
 ];
 
