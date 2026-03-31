@@ -153,7 +153,7 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
     deviceMatch: ['iSC Touch 250'],
     version: 'v4',
     devicesRaw: 'Ingenico, iSC Touch 250 (4-30132)',
-    app: 'CIT 1.6.x',
+    app: 'CardPointe Integrated Terminal',
     lastValidDate: 'N/A',
     nonComplianceDate: 'November 13 2027',
     showRootCertNote: true
@@ -162,7 +162,7 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
     deviceMatch: ['iSMP4'],
     version: 'v4',
     devicesRaw: 'Ingenico, iSMP4 (4-30220)',
-    app: 'CIT 1.6.x',
+    app: 'CardPointe Integrated Terminal',
     lastValidDate: 'N/A',
     nonComplianceDate: 'November 13 2027',
     showRootCertNote: true
