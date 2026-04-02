@@ -3,7 +3,7 @@ import { ShieldCheck } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-background selection:bg-primary/20">
+    <div className="min-h-screen flex flex-col bg-blue-50 selection:bg-primary/20">
       {/* Navbar — CardConnect navy brand bar */}
       <header className="bg-primary text-primary-foreground sticky top-0 z-50 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
