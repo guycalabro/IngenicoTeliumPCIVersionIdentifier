@@ -28,7 +28,7 @@ export const DEVICES: DeviceInfo[] = [
   },
   {
     id: 'iSC Touch 250',
-    name: 'iSC Touch 250',
+    name: 'iSC 250 / Touch',
     description: 'Multimedia Smart Terminal',
     imageUrl: isc250Img,
   },
