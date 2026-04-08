@@ -143,7 +143,7 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
   {
     deviceMatch: ['iSC Touch 250'],
     version: 'v3',
-    devicesRaw: 'Ingenico, iSC Touch 250',
+    devicesRaw: 'Ingenico, iSC Touch 250 (4-30062)',
     app: 'CardPointe Integrated Terminal',
     lastValidDate: 'N/A',
     nonComplianceDate: 'April 30 2026'
