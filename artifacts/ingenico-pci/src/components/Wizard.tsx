@@ -4,7 +4,7 @@ import { Search, ChevronRight, AlertCircle, ArrowLeft, RotateCcw, CheckCircle2, 
 import { isBefore } from "date-fns";
 import { cn } from "@/lib/utils";
 
-import { DEVICES, PART_NUMBERS, RECOMMENDED_DEVICES, getComplianceData, getRecommendedDevice } from "@/data/pciData";
+import { DEVICES, PART_NUMBERS, getComplianceData, getRecommendedDevices } from "@/data/pciData";
 import type { DeviceFamily } from "@/data/pciData";
 
 import { DeviceCard } from "./DeviceCard";
@@ -338,12 +338,10 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
 
   const complianceRecords = getComplianceData(partNumber);
   const partInfo = PART_NUMBERS.find(p => p.part === partNumber);
-  const recommended = getRecommendedDevice(partNumber, device);
-  const recommendedInfo = RECOMMENDED_DEVICES[recommended];
+  const recommendedList = getRecommendedDevices(partNumber, device);
 
   if (partNumber === 'UNKNOWN') {
-    const unknownRecommended = getRecommendedDevice('UNKNOWN', device);
-    const unknownRecommendedInfo = RECOMMENDED_DEVICES[unknownRecommended];
+    const unknownRecommendedList = getRecommendedDevices('UNKNOWN', device);
     return (
       <div className="space-y-4" data-testid="results-view-unknown">
 
@@ -420,16 +418,20 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
             <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
             <span className="text-sm font-bold text-red-700 dark:text-red-300">Action Required — Begin Upgrades Immediately</span>
           </div>
-          <div className="px-5 py-4 flex items-center gap-4">
-            {unknownRecommendedInfo && (
-              <div className="bg-white dark:bg-slate-800 rounded-xl p-2 border border-border/50 shadow-sm shrink-0">
-                <RecommendedDeviceImage imageUrl={unknownRecommendedInfo.imageUrl} name={unknownRecommendedInfo.name} />
-              </div>
-            )}
-            <div>
-              <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider mb-0.5">Recommended Upgrade</p>
-              <p className="text-lg font-bold text-foreground leading-tight">{unknownRecommendedInfo?.name ?? unknownRecommended}</p>
-              <p className="text-xs text-muted-foreground mt-0.5">Ingenico TETRA Series</p>
+          <div className="px-5 py-4">
+            <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider mb-3">Recommended Upgrades</p>
+            <div className="grid grid-cols-2 gap-3">
+              {unknownRecommendedList.map(info => (
+                <div key={info.name} className="flex items-center gap-3">
+                  <div className="bg-white dark:bg-slate-800 rounded-xl p-2 border border-border/50 shadow-sm shrink-0">
+                    <RecommendedDeviceImage imageUrl={info.imageUrl} name={info.name} />
+                  </div>
+                  <div>
+                    <p className="text-base font-bold text-foreground leading-tight">{info.name}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{info.brand}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -746,21 +748,25 @@ function ResultsView({ partNumber, device }: { partNumber: string; device: Devic
           )}
         </div>
 
-        <div className="px-5 py-4 flex items-center gap-4">
-          {recommendedInfo && (
-            <div className="bg-white dark:bg-slate-800 rounded-xl p-2 border border-border/50 shadow-sm shrink-0">
-              <RecommendedDeviceImage
-                imageUrl={recommendedInfo.imageUrl}
-                name={recommendedInfo.name}
-              />
-            </div>
-          )}
-          <div>
-            <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider mb-0.5">Recommended Upgrade</p>
-            <p className="text-lg font-bold text-foreground leading-tight" data-testid="text-recommended-device">
-              {recommendedInfo?.name ?? recommended}
-            </p>
-            <p className="text-xs text-muted-foreground mt-0.5">Ingenico TETRA Series</p>
+        <div className="px-5 py-4">
+          <p className="text-xs text-muted-foreground uppercase font-semibold tracking-wider mb-3">Recommended Upgrades</p>
+          <div className="grid grid-cols-2 gap-3">
+            {recommendedList.map((info, i) => (
+              <div key={info.name} className="flex items-center gap-3">
+                <div className="bg-white dark:bg-slate-800 rounded-xl p-2 border border-border/50 shadow-sm shrink-0">
+                  <RecommendedDeviceImage imageUrl={info.imageUrl} name={info.name} />
+                </div>
+                <div>
+                  <p
+                    className="text-base font-bold text-foreground leading-tight"
+                    data-testid={i === 0 ? "text-recommended-device" : undefined}
+                  >
+                    {info.name}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{info.brand}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

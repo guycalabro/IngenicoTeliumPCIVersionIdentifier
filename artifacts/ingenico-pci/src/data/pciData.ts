@@ -7,6 +7,9 @@ import lane3600Img from '@assets/Lane3600_1774036398376.png';
 import lane7000Img from '@assets/Lane7000_1774037978076.png';
 import link2500Img from '@assets/Link2500LE_1774039317640.png';
 import desk2600Img from '@assets/Desk2600_1773878220112.jpg';
+import cloverCompactImg from '@assets/Compact_1775659098598.png';
+import cloverMiniImg from '@assets/Mini_1775659098598.webp';
+import cloverFlexPocketImg from '@assets/Flex_Pocket_1775659098598.png';
 
 export type DeviceFamily = 'iPP320/iPP350' | 'iSC Touch 250' | 'iCT220/iCT250' | 'iSMP4';
 export type PCIVersion = 'v3' | 'v4';
@@ -182,32 +185,54 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
 export interface RecommendedDeviceInfo {
   name: string;
   imageUrl: string;
+  brand: 'Ingenico TETRA Series' | 'Clover Series';
 }
 
 export const RECOMMENDED_DEVICES: Record<string, RecommendedDeviceInfo> = {
   'Lane3600': {
     name: 'Lane3600',
     imageUrl: lane3600Img,
+    brand: 'Ingenico TETRA Series',
   },
   'Lane3600 (confirm with CardConnect)': {
     name: 'Lane3600',
     imageUrl: lane3600Img,
+    brand: 'Ingenico TETRA Series',
   },
   'Lane7000 / Lane8000': {
     name: 'Lane7000 / Lane8000',
     imageUrl: lane7000Img,
+    brand: 'Ingenico TETRA Series',
   },
   'Link2500 LE': {
     name: 'Link2500 LE',
     imageUrl: link2500Img,
+    brand: 'Ingenico TETRA Series',
   },
   'Desk2600*': {
     name: 'Desk2600',
     imageUrl: desk2600Img,
+    brand: 'Ingenico TETRA Series',
   },
   'Desk2600* (confirm with CardConnect)': {
     name: 'Desk2600',
     imageUrl: desk2600Img,
+    brand: 'Ingenico TETRA Series',
+  },
+  'Clover Compact': {
+    name: 'Clover Compact',
+    imageUrl: cloverCompactImg,
+    brand: 'Clover Series',
+  },
+  'Clover Mini': {
+    name: 'Clover Mini',
+    imageUrl: cloverMiniImg,
+    brand: 'Clover Series',
+  },
+  'Clover Flex Pocket': {
+    name: 'Clover Flex Pocket',
+    imageUrl: cloverFlexPocketImg,
+    brand: 'Clover Series',
   },
 };
 
@@ -224,7 +249,17 @@ export const getRecommendedDevice = (partNumber: string, family: DeviceFamily): 
     if (partNumber.startsWith('ICT250')) return 'Desk2600* (confirm with CardConnect)';
     return 'Desk2600* (confirm with CardConnect)';
   }
-  return 'Contact CardConnect Support';
+  return 'Lane3600 (confirm with CardConnect)';
+};
+
+export const getRecommendedDevices = (partNumber: string, family: DeviceFamily): RecommendedDeviceInfo[] => {
+  const primary = RECOMMENDED_DEVICES[getRecommendedDevice(partNumber, family)];
+  let cloverKey: string;
+  if (family === 'iSMP4') cloverKey = 'Clover Flex Pocket';
+  else if (family === 'iSC Touch 250') cloverKey = 'Clover Mini';
+  else cloverKey = 'Clover Compact';
+  const clover = RECOMMENDED_DEVICES[cloverKey];
+  return primary ? (clover ? [primary, clover] : [primary]) : [];
 };
 
 export const getComplianceData = (partNumber: string): ComplianceRecord[] => {
