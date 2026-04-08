@@ -68,7 +68,9 @@ const rawPartNumbers = {
       'IPP320-11P2391', 'IPP320-11P2507', 'IPP320-11P2639', 'IPP320-11P3286', 'IPP320-11P3608',
       'IPP350-11P1912', 'IPP350-11P1914'
     ],
-    'iSC Touch 250': [] as string[],
+    'iSC Touch 250': [
+      'ISC250-01P2193B', 'ISC250-01P2395C'
+    ],
     'iSMP4': [] as string[],
     'iCT220/iCT250': [
       'ICT220-11P2196', 'ICT220-11P2372', 'ICT220-11P2444', 'ICT220-11P2711', 'ICT220-11P3044',
@@ -81,9 +83,9 @@ const rawPartNumbers = {
       'IPP350-31P3491', 'IPP350-31P3493'
     ],
     'iSC Touch 250': [
-      'ISC250-31P2592B', 'ISC250-31P3774A', 'ISC250-31P3774B', 'ISC250-31P2592'
+      'ISC250-31P2592A', 'ISC250-31P2592B', 'ISC250-31P3774A', 'ISC250-31P3774B', 'ISC250-31P2592'
     ],
-    'iSMP4': ['IMP627-11P3554C', 'IMP657-11P3556C'],
+    'iSMP4': ['IMP627-11P3554C', 'IMP627-11T3553C', 'IMP627-11T3902U', 'IMP657-11P3556C'],
     'iCT220/iCT250': [] as string[]
   }
 };
@@ -135,6 +137,14 @@ export const COMPLIANCE_DATA: ComplianceRecord[] = [
     version: 'v3',
     devicesRaw: 'Ingenico, ICT220, ICT250 (4-20196)',
     app: 'CardPointe Retail Terminal',
+    lastValidDate: 'N/A',
+    nonComplianceDate: 'April 30 2026'
+  },
+  {
+    deviceMatch: ['iSC Touch 250'],
+    version: 'v3',
+    devicesRaw: 'Ingenico, iSC Touch 250',
+    app: 'CardPointe Integrated Terminal',
     lastValidDate: 'N/A',
     nonComplianceDate: 'April 30 2026'
   },
